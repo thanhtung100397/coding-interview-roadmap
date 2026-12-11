@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding interview roadmap</title>
+<meta name="claude:search" content="A gentle, step-by-step roadmap of 113 LeetCode problems grouped by pattern, from easy to hard. Each problem has three levels of hints, a hidden Python sample answer, and a solved checkbox saved in the browser. Styled as a trail map climbing a mountain, with progress shown per pattern, like a study plan or Blind 75 style checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm coach, encouraging, no pressure; one step at a time.
+   IDEA: a trail map. Each pattern is a camp on the way up; problems are the steps between camps.
+   PICTURE: a mountain trail with 13 camps whose rings fill as you solve problems.
+   COLOUR and TYPE: deep sea ground, sky and white, signal pink for hard and the summit; Hanken Grotesk light for titles, JetBrains Mono only for code.
+   LAYOUT: three strips on one axis: tall trail map, then controls, then camps (pattern sections) in order. */
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0f2e4f;--card:#123559;--line:#24507a;--ink:#ffffff;--soft:#b9d3ea;--sky:#8fd3ff;--pink:#ff5c8a;--amber:#ffd36b;--mint:#7ee0c3}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+header.band{padding-bottom:12px}
+h1{font-weight:300;font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.lede{color:var(--soft);max-width:66ch;margin:0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.total{text-align:right}
+.total b{display:block;font-size:clamp(34px,5vw,48px);font-weight:300;line-height:1}
+.total span{color:var(--soft);font-size:14px}
+.fig{position:relative;min-height:340px;margin-top:20px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .st{cursor:pointer}
+.fig .st:focus{outline:none}.fig .st:focus circle.base{stroke:var(--ink);stroke-width:3}
+.guide{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.guide div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--soft)}
+.guide b{color:var(--ink);display:block}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-block:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip,.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--sky);color:#0a2540;border-color:var(--sky);font-weight:600}
+.chip:focus-visible,.btn:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.bar input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);flex:1 1 180px}
+.bar label{display:flex;gap:8px;align-items:center;min-height:44px;color:var(--soft);cursor:pointer}
+.next{margin-left:auto;color:var(--soft);font-size:15px}
+.next a{font-weight:600}
+section.camp{border-top:1px solid var(--line)}
+section.camp:nth-child(even){background:var(--bg2)}
+.camp-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,260px);gap:20px;align-items:end;margin-bottom:16px}
+.camp-head h2{font-weight:300;font-size:clamp(28px,3.4vw,38px);line-height:1.05;margin:0 0 6px}
+.camp-head h2 small{display:block;font-size:15px;color:var(--sky);font-weight:600;margin-bottom:6px}
+.camp-head p{margin:0;color:var(--soft);max-width:70ch}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--sky);border-radius:99px;transition:width .4s}
+.meter-l{font-size:14px;color:var(--soft);margin-bottom:6px;text-align:right}
+.probs{display:grid;gap:10px}
+.prob{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.prob.done{border-color:color-mix(in srgb,var(--mint) 55%,var(--line))}
+.prow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.tick{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-6px 0 -6px -8px;cursor:pointer}
+.tick input{width:22px;height:22px;accent-color:var(--mint);cursor:pointer}
+.ttl{font-weight:600;font-size:17px;flex:1 1 220px;text-decoration:none;color:var(--ink)}
+.ttl:hover{color:var(--sky);text-decoration:underline}
+.prob.done .ttl{color:var(--soft);text-decoration:line-through}
+.badge{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.E{background:var(--mint);color:#0a2540}.M{background:var(--amber);color:#0a2540}.H{background:var(--pink);color:#0a2540}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts .btn{font-size:14px;padding:6px 12px}
+.btn[aria-expanded=true]{background:var(--ink);color:#0a2540;border-color:var(--ink)}
+.btn.ans[aria-expanded=true]{background:var(--pink);border-color:var(--pink)}
+.reveal{margin-top:10px;border-left:3px solid var(--sky);background:var(--bg);border-radius:0 10px 10px 0;padding:10px 14px;color:var(--ink)}
+.reveal.h2{border-color:var(--amber)}.reveal.h3{border-color:var(--pink)}
+.reveal b{display:block;font-size:13px;color:var(--soft);font-weight:600}
+.code{position:relative;margin-top:10px}
+pre{overflow-x:auto;margin:0;background:#061a2e;border:1px solid var(--line);border-radius:12px;padding:16px;font:14px/1.6 "JetBrains Mono",ui-monospace,monospace;color:#e6f2ff}
+.copy{position:absolute;top:8px;right:8px;min-height:36px;font-size:13px}
+.empty{color:var(--soft);padding:20px 0}
+footer{color:var(--soft);font-size:14px}
+.hidden{display:none!important}
+@media(max-width:820px){.guide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.top{grid-template-columns:1fr}.total{text-align:left}.camp-head{grid-template-columns:1fr}.meter-l{text-align:left}.next{margin-left:0;width:100%}.fig{min-height:300px}.guide{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Your coding interview trail</h1>
+      <p class="lede">Thirteen patterns, 113 problems, one step at a time. Every camp starts easy. Most interview questions are one of these patterns in disguise, so once a pattern feels familiar, the fear goes with it.</p>
+    </div>
+    <div class="total"><b id="totalN">0 / 113</b><span id="totalP">solved</span></div>
+  </div>
+  <div class="fig" id="fig" aria-label="Trail map of patterns with progress"><svg id="trail" role="img"></svg></div>
+  <div class="guide">
+    <div><b>1. Try first</b>Give each problem 15 to 25 honest minutes. Talk out loud as if in the interview.</div>
+    <div><b>2. Hint 1 · nudge</b>Stuck? A gentle push on what to notice. Then try again.</div>
+    <div><b>3. Hint 2 and 3</b>Hint 2 names the approach. Hint 3 is nearly the algorithm.</div>
+    <div><b>4. Answer, then redo</b>Read the answer, close it, and type it yourself. Re-solve it in two days.</div>
+  </div>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <button class="chip" data-f="all" aria-pressed="true">All</button>
+  <button class="chip" data-f="E" aria-pressed="false">Easy</button>
+  <button class="chip" data-f="M" aria-pressed="false">Medium</button>
+  <button class="chip" data-f="H" aria-pressed="false">Hard</button>
+  <input type="search" id="q" placeholder="Search problems" aria-label="Search problems">
+  <label><input type="checkbox" id="hideDone"> Hide solved</label>
+  <span class="next" id="next"></span>
+</div></div>
+
+<main id="camps"></main>
+
+<footer class="band"><div class="wrap">Your ticks are saved in this browser only. Answers are in Python 3, written in LeetCode's <code>class Solution</code> style. Problem links open on leetcode.com.</div></footer>
+
+<script>
+{
+const P = [
+{id:"hash",name:"Arrays & hashing",idea:"Use a dictionary or set to remember what you've seen, so lookups take O(1) instead of a second loop. Think of it when a brute force has a nested loop that searches for something.",probs:[
+{id:"two-sum",t:"Two Sum",d:"E",h:["Brute force checks every pair, which is O(n²). For one number x, which other number would complete the sum?","You need target − x. If you remembered every number you've already passed, you could check for it instantly. A dict gives O(1) lookups.","Walk once. For each index i, need = target − nums[i]. If need is in seen, return [seen[need], i]. Otherwise store seen[nums[i]] = i. O(n) time, O(n) space."],code:`class Solution:
+    def twoSum(self, nums: List[int], target: int) -> List[int]:
+        seen = {}  # value -> index
+        for i, x in enumerate(nums):
+            need = target - x
+            if need in seen:
+                return [seen[need], i]
+            seen[x] = i`},
+{id:"contains-duplicate",t:"Contains Duplicate",d:"E",h:["If you could remember every number you've seen so far, how would you spot a repeat?","A set answers \"have I seen this before?\" in O(1). (Sorting also works: duplicates end up next to each other.)","Loop over nums. If x is already in the set, return True; otherwise add it. If the loop ends, return False. O(n)."],code:`class Solution:
+    def containsDuplicate(self, nums: List[int]) -> bool:
+        seen = set()
+        for x in nums:
+            if x in seen:
+                return True
+            seen.add(x)
+        return False`},
+{id:"valid-anagram",t:"Valid Anagram",d:"E",h:["Two words are anagrams when they use exactly the same letters, the same number of times.","Count the letters of each word. A dict, or collections.Counter, does the counting.","If lengths differ, return False. Count letters in s, subtract counts for t, and check every count is zero. Or simply Counter(s) == Counter(t). O(n)."],code:`class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+        if len(s) != len(t):
+            return False
+        count = {}
+        for a, b in zip(s, t):
+            count[a] = count.get(a, 0) + 1
+            count[b] = count.get(b, 0) - 1
+        return all(v == 0 for v in count.values())`},
+{id:"ransom-note",t:"Ransom Note",d:"E",h:["Every letter in the note must come out of the magazine, and each magazine letter can be used only once.", "Count the letters in the magazine with a dict. Then spend them while reading the note.", "For each letter in ransomNote: if its count is 0, return False; otherwise subtract 1. Return True at the end. O(n)."],code:"class Solution:\n    def canConstruct(self, ransomNote: str, magazine: str) -> bool:\n        count = {}\n        for ch in magazine:\n            count[ch] = count.get(ch, 0) + 1\n        for ch in ransomNote:\n            if count.get(ch, 0) == 0:\n                return False\n            count[ch] -= 1\n        return True"},
+{id:"contains-duplicate-ii",t:"Contains Duplicate II",d:"E",h:["It's Contains Duplicate, plus a distance rule: the two equal numbers must be at most k apart.", "Remember the last index where you saw each value. A dict from value to index does that.", "For i, x: if x in last and i - last[x] <= k: return True. Then last[x] = i. Return False. O(n)."],code:"class Solution:\n    def containsNearbyDuplicate(self, nums: List[int], k: int) -> bool:\n        last = {}\n        for i, x in enumerate(nums):\n            if x in last and i - last[x] <= k:\n                return True\n            last[x] = i\n        return False"},
+{id:"majority-element",t:"Majority Element",d:"E",h:["The majority element appears more than half the time. Counting every number with a dict already solves it.", "Count with a dict and return the number whose count is bigger than n // 2. Bonus: can you do it with O(1) memory?", "Boyer-Moore voting: keep a candidate and a count. Equal number: count += 1; different: count -= 1; when count is 0, take the current number as the new candidate. The majority always survives."],code:"class Solution:\n    def majorityElement(self, nums: List[int]) -> int:\n        candidate, count = None, 0\n        for x in nums:\n            if count == 0:\n                candidate = x\n            count += 1 if x == candidate else -1\n        return candidate"},
+{id:"group-anagrams",t:"Group Anagrams",d:"M",h:["Anagrams look identical once you put their letters into some standard form. What form?","Give every word a key that all of its anagrams share, then group words by key in a dict of lists.","Key = tuple of 26 letter counts (O(k)) or tuple(sorted(word)) (O(k log k)). groups[key].append(word), then return list(groups.values())."],code:`from collections import defaultdict
+
+class Solution:
+    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
+        groups = defaultdict(list)
+        for w in strs:
+            count = [0] * 26
+            for ch in w:
+                count[ord(ch) - ord('a')] += 1
+            groups[tuple(count)].append(w)
+        return list(groups.values())`},
+{id:"top-k-frequent-elements",t:"Top K Frequent Elements",d:"M",h:["Step one: how often does each number appear? Step two: pick the k biggest counts.","Counter gives frequencies. Sorting by count is O(n log n). You can get O(n) with bucket sort, where the bucket index is the frequency.","Make n+1 empty buckets. Put each number in buckets[count]. Walk buckets from highest to lowest, collecting numbers until you have k."],code:`from collections import Counter
+
+class Solution:
+    def topKFrequent(self, nums: List[int], k: int) -> List[int]:
+        count = Counter(nums)
+        buckets = [[] for _ in range(len(nums) + 1)]
+        for num, c in count.items():
+            buckets[c].append(num)
+        res = []
+        for c in range(len(buckets) - 1, 0, -1):
+            for num in buckets[c]:
+                res.append(num)
+                if len(res) == k:
+                    return res`},
+{id:"product-of-array-except-self",t:"Product of Array Except Self",d:"M",h:["answer[i] = (product of everything left of i) × (product of everything right of i). No division needed.","Build prefix products in one pass from the left, then multiply in suffix products in a second pass from the right.","res = [1]*n. prefix = 1; for i left to right: res[i] = prefix; prefix *= nums[i]. suffix = 1; for i right to left: res[i] *= suffix; suffix *= nums[i]. O(n) time, O(1) extra."],code:`class Solution:
+    def productExceptSelf(self, nums: List[int]) -> List[int]:
+        n = len(nums)
+        res = [1] * n
+        prefix = 1
+        for i in range(n):
+            res[i] = prefix
+            prefix *= nums[i]
+        suffix = 1
+        for i in range(n - 1, -1, -1):
+            res[i] *= suffix
+            suffix *= nums[i]
+        return res`},
+{id:"longest-consecutive-sequence",t:"Longest Consecutive Sequence",d:"M",h:["Sorting solves it in O(n log n), but the problem wants O(n). How could you tell where a run of numbers starts?","Put everything in a set. A number x starts a sequence only if x − 1 is NOT in the set.","For each x in the set with x − 1 missing, count upward while x + length is in the set, and keep the best. Each number is visited at most twice, so O(n)."],code:`class Solution:
+    def longestConsecutive(self, nums: List[int]) -> int:
+        s = set(nums)
+        best = 0
+        for x in s:
+            if x - 1 not in s:          # x starts a run
+                length = 1
+                while x + length in s:
+                    length += 1
+                best = max(best, length)
+        return best`}
+]},
+{id:"twoptr",name:"Two pointers",idea:"Put one pointer at each end (or two moving at different speeds) and move them toward each other based on a comparison. Think of it for sorted arrays, palindromes, and pairs.",probs:[
+{id:"valid-palindrome",t:"Valid Palindrome",d:"E",h:["Ignore anything that isn't a letter or digit, and ignore upper/lower case. Then it reads the same both ways?","Rather than building a cleaned copy, put one pointer at the start and one at the end and walk them inward.","while l < r: skip non-alphanumeric characters on each side, compare s[l].lower() with s[r].lower(), return False on mismatch, then move both. O(n), O(1) space."],code:`class Solution:
+    def isPalindrome(self, s: str) -> bool:
+        l, r = 0, len(s) - 1
+        while l < r:
+            while l < r and not s[l].isalnum():
+                l += 1
+            while l < r and not s[r].isalnum():
+                r -= 1
+            if s[l].lower() != s[r].lower():
+                return False
+            l += 1
+            r -= 1
+        return True`},
+{id:"is-subsequence",t:"Is Subsequence",d:"E",h:["You must find the letters of s inside t, in the same order, but they don't have to be next to each other.", "One pointer in s, one walking through t. When the letters match, move the s pointer forward.", "i = 0; for ch in t: if i < len(s) and s[i] == ch: i += 1. Return i == len(s). O(len(t))."],code:"class Solution:\n    def isSubsequence(self, s: str, t: str) -> bool:\n        i = 0\n        for ch in t:\n            if i < len(s) and s[i] == ch:\n                i += 1\n        return i == len(s)"},
+{id:"move-zeroes",t:"Move Zeroes",d:"E",h:["Think of it the other way: move every non-zero number to the front, keeping their order. The zeros end up at the back by themselves.", "A slow pointer marks where the next non-zero should go. A fast pointer scans the array.", "write = 0; for read in range(n): if nums[read] != 0: swap nums[write] and nums[read]; write += 1. O(n), in place."],code:"class Solution:\n    def moveZeroes(self, nums: List[int]) -> None:\n        write = 0\n        for read in range(len(nums)):\n            if nums[read] != 0:\n                nums[write], nums[read] = nums[read], nums[write]\n                write += 1"},
+{id:"squares-of-a-sorted-array",t:"Squares of a Sorted Array",d:"E",h:["Squaring then sorting works in O(n log n). But where are the biggest squares in a sorted array with negatives?", "The biggest squares are at the two ends (very negative or very positive). Compare the ends and fill the answer from the back.", "l, r at the ends; for pos from n − 1 down to 0: put the larger of nums[l]² and nums[r]² at res[pos] and move that pointer inward. O(n)."],code:"class Solution:\n    def sortedSquares(self, nums: List[int]) -> List[int]:\n        n = len(nums)\n        res = [0] * n\n        l, r = 0, n - 1\n        for pos in range(n - 1, -1, -1):\n            if abs(nums[l]) > abs(nums[r]):\n                res[pos] = nums[l] * nums[l]\n                l += 1\n            else:\n                res[pos] = nums[r] * nums[r]\n                r -= 1\n        return res"},
+{id:"merge-sorted-array",t:"Merge Sorted Array",d:"E",h:["nums1 has empty space at the end. If you fill from the front you overwrite numbers you still need. Which end is safe?", "Fill from the back: compare the largest remaining numbers of both arrays and place the bigger one at the last free spot.", "i = m − 1, j = n − 1, k = m + n − 1. While j >= 0: if i >= 0 and nums1[i] > nums2[j]: nums1[k] = nums1[i], i −= 1; else nums1[k] = nums2[j], j −= 1. k −= 1."],code:"class Solution:\n    def merge(self, nums1: List[int], m: int, nums2: List[int], n: int) -> None:\n        i, j, k = m - 1, n - 1, m + n - 1\n        while j >= 0:\n            if i >= 0 and nums1[i] > nums2[j]:\n                nums1[k] = nums1[i]\n                i -= 1\n            else:\n                nums1[k] = nums2[j]\n                j -= 1\n            k -= 1"},
+{id:"two-sum-ii-input-array-is-sorted",t:"Two Sum II · Sorted Input",d:"M",h:["The array is sorted. If the two end numbers add up to too much, what does that tell you?","Pointers at both ends. Sum too big: move the right pointer left. Sum too small: move the left pointer right.","Loop until the sum equals target, then return [l + 1, r + 1] (the answer is 1-indexed). O(n) time, O(1) space."],code:`class Solution:
+    def twoSum(self, numbers: List[int], target: int) -> List[int]:
+        l, r = 0, len(numbers) - 1
+        while l < r:
+            s = numbers[l] + numbers[r]
+            if s == target:
+                return [l + 1, r + 1]
+            if s < target:
+                l += 1
+            else:
+                r -= 1`},
+{id:"3sum",t:"3Sum",d:"M",h:["Fix one number a. Now you need two other numbers that add up to −a. You've solved that before.","Sort first. For each i, run Two Sum II with two pointers on the part to the right of i. Skip duplicate values to avoid repeated triplets.","sort; for i: skip if nums[i] == nums[i−1]. l = i+1, r = n−1. Move pointers by the sum; on a hit, record it, move l forward and skip equal values. O(n²)."],code:`class Solution:
+    def threeSum(self, nums: List[int]) -> List[List[int]]:
+        nums.sort()
+        res = []
+        for i in range(len(nums)):
+            if i > 0 and nums[i] == nums[i - 1]:
+                continue
+            l, r = i + 1, len(nums) - 1
+            while l < r:
+                s = nums[i] + nums[l] + nums[r]
+                if s < 0:
+                    l += 1
+                elif s > 0:
+                    r -= 1
+                else:
+                    res.append([nums[i], nums[l], nums[r]])
+                    l += 1
+                    while l < r and nums[l] == nums[l - 1]:
+                        l += 1
+        return res`},
+{id:"container-with-most-water",t:"Container With Most Water",d:"M",h:["Area = width × the shorter of the two walls. Start with the widest possible container.","Pointers at both ends. Moving the taller wall inward can never help: the short wall still limits the height and the width shrinks.","while l < r: compute area, keep the max, then move the pointer at the shorter wall inward. O(n)."],code:`class Solution:
+    def maxArea(self, height: List[int]) -> int:
+        l, r = 0, len(height) - 1
+        best = 0
+        while l < r:
+            best = max(best, (r - l) * min(height[l], height[r]))
+            if height[l] < height[r]:
+                l += 1
+            else:
+                r -= 1
+        return best`},
+{id:"trapping-rain-water",t:"Trapping Rain Water",d:"H",h:["Water above one bar = min(tallest wall on its left, tallest wall on its right) − the bar's height.","You could precompute leftMax and rightMax arrays (O(n) space). Two pointers do it in O(1): whichever side has the smaller wall is the one that limits the water.","l, r at the ends, lmax = rmax = 0. If height[l] < height[r]: update lmax, add lmax − height[l], l += 1. Else do the same on the right. O(n), O(1)."],code:`class Solution:
+    def trap(self, height: List[int]) -> int:
+        l, r = 0, len(height) - 1
+        lmax = rmax = water = 0
+        while l < r:
+            if height[l] < height[r]:
+                lmax = max(lmax, height[l])
+                water += lmax - height[l]
+                l += 1
+            else:
+                rmax = max(rmax, height[r])
+                water += rmax - height[r]
+                r -= 1
+        return water`}
+]},
+{id:"window",name:"Sliding window",idea:"Keep a window [left, right] over a string or array. Grow it from the right, shrink it from the left when it breaks a rule. Think of it for \"longest/shortest substring or subarray that…\".",probs:[
+{id:"maximum-average-subarray-i",t:"Maximum Average Subarray I",d:"E",h:["Every window has the same length k, so the biggest average is just the biggest sum.", "Don't re-add k numbers for each window. When the window slides one step, one number enters and one leaves.", "s = sum(nums[:k]); best = s. For i from k: s += nums[i] − nums[i − k]; best = max(best, s). Return best / k. O(n)."],code:"class Solution:\n    def findMaxAverage(self, nums: List[int], k: int) -> float:\n        s = best = sum(nums[:k])\n        for i in range(k, len(nums)):\n            s += nums[i] - nums[i - k]\n            best = max(best, s)\n        return best / k"},
+{id:"minimum-difference-between-highest-and-lowest-of-k-scores",t:"Minimum Difference Between Highest and Lowest of K Scores",d:"E",h:["To keep the highest and lowest close together, the k chosen scores should be close in value.", "Sort first. Then the best group is always k neighbours in the sorted list: a window of size k.", "Sort; answer = min(nums[i + k − 1] − nums[i]) over every i. O(n log n)."],code:"class Solution:\n    def minimumDifference(self, nums: List[int], k: int) -> int:\n        nums.sort()\n        return min(nums[i + k - 1] - nums[i] for i in range(len(nums) - k + 1))"},
+{id:"best-time-to-buy-and-sell-stock",t:"Best Time to Buy and Sell Stock",d:"E",h:["You must buy before you sell. If today is the sell day, what's the best day to have bought?","The best buy day is simply the cheapest price seen so far. Track it as you walk.","min_price = infinity, best = 0. For each price p: min_price = min(min_price, p); best = max(best, p − min_price). O(n)."],code:`class Solution:
+    def maxProfit(self, prices: List[int]) -> int:
+        min_price = float('inf')
+        best = 0
+        for p in prices:
+            min_price = min(min_price, p)
+            best = max(best, p - min_price)
+        return best`},
+{id:"longest-substring-without-repeating-characters",t:"Longest Substring Without Repeating Characters",d:"M",h:["Imagine a window [l, r] that always holds unique characters. Grow it one character at a time to the right.","When the new character is already inside the window, move l to just past its previous position. A dict of last-seen indexes tells you where that is.","last = {}; l = 0. For r, c: if c in last and last[c] >= l: l = last[c] + 1. Then last[c] = r and best = max(best, r − l + 1). O(n)."],code:`class Solution:
+    def lengthOfLongestSubstring(self, s: str) -> int:
+        last = {}
+        l = best = 0
+        for r, c in enumerate(s):
+            if c in last and last[c] >= l:
+                l = last[c] + 1
+            last[c] = r
+            best = max(best, r - l + 1)
+        return best`},
+{id:"longest-repeating-character-replacement",t:"Longest Repeating Character Replacement",d:"M",h:["A window is fine if you can turn all of it into one letter using at most k changes. How many changes does a window need?","Changes needed = window length − count of the most frequent letter in the window.","Keep counts and maxf. For each r: add s[r], update maxf. While (r − l + 1) − maxf > k: remove s[l], l += 1. Track the best length. maxf never needs to go down. O(n)."],code:`class Solution:
+    def characterReplacement(self, s: str, k: int) -> int:
+        count = {}
+        l = maxf = best = 0
+        for r, c in enumerate(s):
+            count[c] = count.get(c, 0) + 1
+            maxf = max(maxf, count[c])
+            while (r - l + 1) - maxf > k:
+                count[s[l]] -= 1
+                l += 1
+            best = max(best, r - l + 1)
+        return best`},
+{id:"permutation-in-string",t:"Permutation in String",d:"M",h:["s2 contains a permutation of s1 exactly when some piece of s2 with length len(s1) has the same letter counts.","A fixed-size window: slide a window of len(s1) across s2 and compare letter counts.","Two arrays of 26 counts. Fill the first window, compare, then slide: add s2[r], remove s2[r − len(s1)], compare again. O(26·n)."],code:`class Solution:
+    def checkInclusion(self, s1: str, s2: str) -> bool:
+        m = len(s1)
+        if m > len(s2):
+            return False
+        need = [0] * 26
+        win = [0] * 26
+        for i in range(m):
+            need[ord(s1[i]) - 97] += 1
+            win[ord(s2[i]) - 97] += 1
+        if win == need:
+            return True
+        for r in range(m, len(s2)):
+            win[ord(s2[r]) - 97] += 1
+            win[ord(s2[r - m]) - 97] -= 1
+            if win == need:
+                return True
+        return False`},
+{id:"minimum-window-substring",t:"Minimum Window Substring",d:"H",h:["Expand a window to the right until it contains every character of t. Then shrink it from the left as far as it stays valid.","Keep need = Counter(t) and missing = len(t), the number of characters still required. Growing right lowers missing; when missing hits 0, shrink.","For r, c: if need[c] > 0: missing −= 1; need[c] −= 1. While missing == 0: record the window if it's smaller, then need[s[l]] += 1; if it becomes > 0, missing += 1; l += 1. O(|s| + |t|)."],code:`from collections import Counter
+
+class Solution:
+    def minWindow(self, s: str, t: str) -> str:
+        need = Counter(t)
+        missing = len(t)
+        l = 0
+        best = (0, float('inf'))
+        for r, c in enumerate(s):
+            if need[c] > 0:
+                missing -= 1
+            need[c] -= 1
+            while missing == 0:
+                if r - l < best[1] - best[0]:
+                    best = (l, r)
+                need[s[l]] += 1
+                if need[s[l]] > 0:
+                    missing += 1
+                l += 1
+        return "" if best[1] == float('inf') else s[best[0]:best[1] + 1]`}
+]},
+{id:"stack",name:"Stack",idea:"Last in, first out. Think of it for matching pairs (brackets), undo-style problems, and \"next greater element\" questions, where a monotonic stack shines.",probs:[
+{id:"baseball-game",t:"Baseball Game",d:"E",h:["Each operation looks at the most recent scores. Which structure gives easy access to the last item?", "A stack (a Python list). Push numbers; '+', 'D' and 'C' look at or remove the top.", "'C': pop. 'D': push 2 × top. '+': push stack[−1] + stack[−2]. Otherwise push int(op). Return sum(stack)."],code:"class Solution:\n    def calPoints(self, operations: List[str]) -> int:\n        stack = []\n        for op in operations:\n            if op == 'C':\n                stack.pop()\n            elif op == 'D':\n                stack.append(2 * stack[-1])\n            elif op == '+':\n                stack.append(stack[-1] + stack[-2])\n            else:\n                stack.append(int(op))\n        return sum(stack)"},
+{id:"valid-parentheses",t:"Valid Parentheses",d:"E",h:["The bracket opened most recently must be the first one closed. Which structure is last in, first out?","A stack. Push opening brackets. On a closing bracket, the top of the stack must be its matching opener.","pairs = {')':'(', ']':'[', '}':'{'}. For c: if it's a closer, pop and compare (fail if empty or different); else push. At the end the stack must be empty."],code:`class Solution:
+    def isValid(self, s: str) -> bool:
+        pairs = {')': '(', ']': '[', '}': '{'}
+        stack = []
+        for c in s:
+            if c in pairs:
+                if not stack or stack.pop() != pairs[c]:
+                    return False
+            else:
+                stack.append(c)
+        return not stack`},
+{id:"backspace-string-compare",t:"Backspace String Compare",d:"E",h:["Typing a letter adds it to the end; '#' deletes the most recent letter. What structure does that sound like?", "Build the final text of each string with a stack: push letters, pop on '#'. Then compare.", "def build(s): st = []; for c in s: if c == '#': pop if not empty; else append. Return build(s) == build(t). O(n)."],code:"class Solution:\n    def backspaceCompare(self, s: str, t: str) -> bool:\n        def build(text):\n            st = []\n            for c in text:\n                if c == '#':\n                    if st:\n                        st.pop()\n                else:\n                    st.append(c)\n            return st\n        return build(s) == build(t)"},
+{id:"implement-queue-using-stacks",t:"Implement Queue using Stacks",d:"E",h:["A stack gives you the newest item; a queue needs the oldest. If you pour a stack into another stack, what happens to the order?", "Use two stacks: push into an 'in' stack. When you need the front, pour 'in' into an 'out' stack, which reverses the order.", "Only pour when 'out' is empty. Then pop/peek from 'out'. Each item moves at most once, so every operation is O(1) on average."],code:"class MyQueue:\n    def __init__(self):\n        self.inn, self.out = [], []\n\n    def push(self, x: int) -> None:\n        self.inn.append(x)\n\n    def _move(self):\n        if not self.out:\n            while self.inn:\n                self.out.append(self.inn.pop())\n\n    def pop(self) -> int:\n        self._move()\n        return self.out.pop()\n\n    def peek(self) -> int:\n        self._move()\n        return self.out[-1]\n\n    def empty(self) -> bool:\n        return not self.inn and not self.out"},
+{id:"min-stack",t:"Min Stack",d:"M",h:["push and pop are easy with a list. The tricky part: after you pop the minimum, what's the new minimum?","Store, next to each value, what the minimum was at the moment it was pushed.","Keep a stack of (val, current_min) pairs, where current_min = min(val, previous top's min). Every operation is O(1)."],code:`class MinStack:
+    def __init__(self):
+        self.stack = []  # (value, min so far)
+
+    def push(self, val: int) -> None:
+        cur = min(val, self.stack[-1][1]) if self.stack else val
+        self.stack.append((val, cur))
+
+    def pop(self) -> None:
+        self.stack.pop()
+
+    def top(self) -> int:
+        return self.stack[-1][0]
+
+    def getMin(self) -> int:
+        return self.stack[-1][1]`},
+{id:"evaluate-reverse-polish-notation",t:"Evaluate Reverse Polish Notation",d:"M",h:["In this notation, every operator applies to the two most recent numbers.","A stack: push numbers; on an operator, pop two, compute, and push the result back.","Pop b first, then a, and compute a op b (order matters for − and /). Division truncates toward zero: use int(a / b)."],code:`class Solution:
+    def evalRPN(self, tokens: List[str]) -> int:
+        stack = []
+        for tok in tokens:
+            if tok in "+-*/":
+                b = stack.pop()
+                a = stack.pop()
+                if tok == '+': stack.append(a + b)
+                elif tok == '-': stack.append(a - b)
+                elif tok == '*': stack.append(a * b)
+                else: stack.append(int(a / b))
+            else:
+                stack.append(int(tok))
+        return stack[0]`},
+{id:"daily-temperatures",t:"Daily Temperatures",d:"M",h:["For each day you need the next warmer day. Looking ahead from every day is O(n²). Can each day wait for its answer instead?","A monotonic stack: keep indexes of days still waiting for a warmer day. Their temperatures decrease from bottom to top.","For i, t: while the stack's top day is colder than t, pop j and set ans[j] = i − j. Then push i. Every index is pushed and popped once: O(n)."],code:`class Solution:
+    def dailyTemperatures(self, temperatures: List[int]) -> List[int]:
+        ans = [0] * len(temperatures)
+        stack = []  # indexes waiting for a warmer day
+        for i, t in enumerate(temperatures):
+            while stack and temperatures[stack[-1]] < t:
+                j = stack.pop()
+                ans[j] = i - j
+            stack.append(i)
+        return ans`},
+{id:"largest-rectangle-in-histogram",t:"Largest Rectangle in Histogram",d:"H",h:["For each bar, the best rectangle at its full height stretches left and right until it meets a shorter bar.","Use an increasing stack. When a shorter bar arrives, every taller bar popped off has found its right edge, and it can extend back to where it started.","Append a 0 at the end. For i, h: start = i; while top height > h: pop (idx, ht), best = max(best, ht × (i − idx)), start = idx. Push (start, h). O(n)."],code:`class Solution:
+    def largestRectangleArea(self, heights: List[int]) -> int:
+        stack = []  # (start index, height)
+        best = 0
+        for i, h in enumerate(heights + [0]):
+            start = i
+            while stack and stack[-1][1] > h:
+                idx, ht = stack.pop()
+                best = max(best, ht * (i - idx))
+                start = idx
+            stack.append((start, h))
+        return best`}
+]},
+{id:"bsearch",name:"Binary search",idea:"Halve the search space on every step. Think of it for sorted data, and also whenever the answer has a yes/no shape (\"if speed k works, any faster speed also works\").",probs:[
+{id:"binary-search",t:"Binary Search",d:"E",h:["The array is sorted. Compare the target with the middle element. Which half can you throw away?","Keep lo and hi. If nums[mid] < target, the answer must be to the right; otherwise to the left.","while lo <= hi: mid = (lo + hi) // 2; return mid on a match; else move lo = mid + 1 or hi = mid − 1. Return −1. O(log n)."],code:`class Solution:
+    def search(self, nums: List[int], target: int) -> int:
+        lo, hi = 0, len(nums) - 1
+        while lo <= hi:
+            mid = (lo + hi) // 2
+            if nums[mid] == target:
+                return mid
+            if nums[mid] < target:
+                lo = mid + 1
+            else:
+                hi = mid - 1
+        return -1`},
+{id:"guess-number-higher-or-lower",t:"Guess Number Higher or Lower",d:"E",h:["It's the game where someone says higher or lower. What's the smartest first guess between 1 and n?", "Always guess the middle of what's left. The answer from guess() tells you which half to throw away.", "lo, hi = 1, n. mid = (lo + hi) // 2; g = guess(mid). g == 0: return mid. g == −1 (too high): hi = mid − 1. g == 1: lo = mid + 1."],code:"class Solution:\n    def guessNumber(self, n: int) -> int:\n        lo, hi = 1, n\n        while True:\n            mid = (lo + hi) // 2\n            g = guess(mid)\n            if g == 0:\n                return mid\n            if g < 0:\n                hi = mid - 1\n            else:\n                lo = mid + 1"},
+{id:"search-insert-position",t:"Search Insert Position",d:"E",h:["It's normal Binary Search. The only new question: when the target isn't there, where would it go?", "When the loop ends without finding the target, lo has stopped exactly at the first number bigger than the target.", "Standard while lo <= hi loop; return mid on a match; after the loop return lo. O(log n)."],code:"class Solution:\n    def searchInsert(self, nums: List[int], target: int) -> int:\n        lo, hi = 0, len(nums) - 1\n        while lo <= hi:\n            mid = (lo + hi) // 2\n            if nums[mid] == target:\n                return mid\n            if nums[mid] < target:\n                lo = mid + 1\n            else:\n                hi = mid - 1\n        return lo"},
+{id:"first-bad-version",t:"First Bad Version",d:"E",h:["Versions look like good, good, good, bad, bad, bad. You want the first bad one, with as few checks as possible.", "Binary search on that good/bad shape. If mid is bad, the answer is mid or earlier; if good, it's after mid.", "lo, hi = 1, n. While lo < hi: mid; if isBadVersion(mid): hi = mid else lo = mid + 1. Return lo."],code:"class Solution:\n    def firstBadVersion(self, n: int) -> int:\n        lo, hi = 1, n\n        while lo < hi:\n            mid = (lo + hi) // 2\n            if isBadVersion(mid):\n                hi = mid\n            else:\n                lo = mid + 1\n        return lo"},
+{id:"sqrtx",t:"Sqrt(x)",d:"E",h:["You want the biggest whole number m with m × m <= x. Checking 1, 2, 3, … works but is slow for big x.", "Binary search over m from 0 to x. If mid × mid <= x, mid could be the answer, but try bigger.", "lo, hi = 0, x. While lo <= hi: if mid*mid <= x: ans = mid; lo = mid + 1. Else hi = mid − 1. Return ans. O(log x)."],code:"class Solution:\n    def mySqrt(self, x: int) -> int:\n        lo, hi, ans = 0, x, 0\n        while lo <= hi:\n            mid = (lo + hi) // 2\n            if mid * mid <= x:\n                ans = mid\n                lo = mid + 1\n            else:\n                hi = mid - 1\n        return ans"},
+{id:"search-a-2d-matrix",t:"Search a 2D Matrix",d:"M",h:["Each row is sorted and starts after the previous row ends. Read it row by row: what does it look like?","It's just one long sorted list. Binary search over positions 0 … m·n − 1.","Convert a position to a cell with row, col = divmod(mid, n). Then do a normal binary search. O(log(m·n))."],code:`class Solution:
+    def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:
+        m, n = len(matrix), len(matrix[0])
+        lo, hi = 0, m * n - 1
+        while lo <= hi:
+            mid = (lo + hi) // 2
+            r, c = divmod(mid, n)
+            v = matrix[r][c]
+            if v == target:
+                return True
+            if v < target:
+                lo = mid + 1
+            else:
+                hi = mid - 1
+        return False`},
+{id:"koko-eating-bananas",t:"Koko Eating Bananas",d:"M",h:["If Koko can finish at speed k, she can also finish at any faster speed. That yes/no shape is a big hint.","Binary search on the answer itself: speeds from 1 to max(piles). For a speed k, hours needed = sum of ceil(p / k).","lo = 1, hi = max(piles). While lo < hi: if hours(mid) <= h: hi = mid else lo = mid + 1. Return lo. ceil(p/k) = (p + k − 1) // k."],code:`class Solution:
+    def minEatingSpeed(self, piles: List[int], h: int) -> int:
+        lo, hi = 1, max(piles)
+        while lo < hi:
+            k = (lo + hi) // 2
+            hours = sum((p + k - 1) // k for p in piles)
+            if hours <= h:
+                hi = k
+            else:
+                lo = k + 1
+        return lo`},
+{id:"find-minimum-in-rotated-sorted-array",t:"Find Minimum in Rotated Sorted Array",d:"M",h:["A rotated sorted array is two sorted runs glued together. The minimum is where the second run starts.","Compare nums[mid] with nums[hi]. If nums[mid] > nums[hi], the drop is somewhere to the right of mid.","while lo < hi: if nums[mid] > nums[hi]: lo = mid + 1 else hi = mid. Return nums[lo]. O(log n)."],code:`class Solution:
+    def findMin(self, nums: List[int]) -> int:
+        lo, hi = 0, len(nums) - 1
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if nums[mid] > nums[hi]:
+                lo = mid + 1
+            else:
+                hi = mid
+        return nums[lo]`},
+{id:"search-in-rotated-sorted-array",t:"Search in Rotated Sorted Array",d:"M",h:["Cut the array at mid. At least one of the two halves is still perfectly sorted.","Find which half is sorted (compare nums[lo] with nums[mid]). Check whether target falls inside that half's range; if not, it's in the other half.","If nums[lo] <= nums[mid] (left sorted): go left when nums[lo] <= target < nums[mid], else right. Otherwise (right sorted): go right when nums[mid] < target <= nums[hi], else left."],code:`class Solution:
+    def search(self, nums: List[int], target: int) -> int:
+        lo, hi = 0, len(nums) - 1
+        while lo <= hi:
+            mid = (lo + hi) // 2
+            if nums[mid] == target:
+                return mid
+            if nums[lo] <= nums[mid]:            # left half sorted
+                if nums[lo] <= target < nums[mid]:
+                    hi = mid - 1
+                else:
+                    lo = mid + 1
+            else:                                # right half sorted
+                if nums[mid] < target <= nums[hi]:
+                    lo = mid + 1
+                else:
+                    hi = mid - 1
+        return -1`},
+{id:"median-of-two-sorted-arrays",t:"Median of Two Sorted Arrays",d:"H",h:["The median splits all numbers into a left half and a right half of equal size. You don't need to merge the arrays.","Binary search how many elements the left half takes from the smaller array A (call it i). The rest of the left half, j = half − i, comes from B.","The split is right when A[i−1] <= B[j] and B[j−1] <= A[i] (use ±infinity past the edges). Then the median comes from max of the left sides and min of the right sides. O(log min(m, n))."],code:`class Solution:
+    def findMedianSortedArrays(self, nums1: List[int], nums2: List[int]) -> float:
+        A, B = nums1, nums2
+        if len(A) > len(B):
+            A, B = B, A
+        m, n = len(A), len(B)
+        half = (m + n + 1) // 2
+        lo, hi = 0, m
+        INF = float('inf')
+        while lo <= hi:
+            i = (lo + hi) // 2
+            j = half - i
+            a_left = A[i - 1] if i > 0 else -INF
+            a_right = A[i] if i < m else INF
+            b_left = B[j - 1] if j > 0 else -INF
+            b_right = B[j] if j < n else INF
+            if a_left <= b_right and b_left <= a_right:
+                if (m + n) % 2:
+                    return max(a_left, b_left)
+                return (max(a_left, b_left) + min(a_right, b_right)) / 2
+            if a_left > b_right:
+                hi = i - 1
+            else:
+                lo = i + 1`}
+]},
+{id:"linked",name:"Linked list",idea:"Most linked list problems are about re-pointing next arrows carefully. Draw boxes and arrows on paper. Tricks to know: a dummy head node, and slow/fast pointers.",probs:[
+{id:"reverse-linked-list",t:"Reverse Linked List",d:"E",h:["Draw three boxes with arrows. You need every arrow to point the other way.","Walk with two pointers: prev (starts as None) and cur. Save cur.next before you overwrite it.","while cur: nxt = cur.next; cur.next = prev; prev = cur; cur = nxt. Return prev. O(n), O(1)."],code:`class Solution:
+    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:
+        prev, cur = None, head
+        while cur:
+            nxt = cur.next
+            cur.next = prev
+            prev = cur
+            cur = nxt
+        return prev`},
+{id:"merge-two-sorted-lists",t:"Merge Two Sorted Lists",d:"E",h:["Like merging two sorted piles of cards: always take the smaller top card.","A dummy head node means you never have to special-case the first node.","dummy = tail = ListNode(). While both lists have nodes, attach the smaller one and advance. Then attach whatever is left: tail.next = l1 or l2. Return dummy.next."],code:`class Solution:
+    def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:
+        dummy = tail = ListNode()
+        while list1 and list2:
+            if list1.val <= list2.val:
+                tail.next, list1 = list1, list1.next
+            else:
+                tail.next, list2 = list2, list2.next
+            tail = tail.next
+        tail.next = list1 or list2
+        return dummy.next`},
+{id:"linked-list-cycle",t:"Linked List Cycle",d:"E",h:["A set of visited nodes works. Can you do it with O(1) memory?","Two runners: slow moves 1 step, fast moves 2. If there's a loop, the fast one will eventually catch the slow one from behind.","while fast and fast.next: slow = slow.next; fast = fast.next.next; if slow is fast: return True. Return False."],code:`class Solution:
+    def hasCycle(self, head: Optional[ListNode]) -> bool:
+        slow = fast = head
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+            if slow is fast:
+                return True
+        return False`},
+{id:"middle-of-the-linked-list",t:"Middle of the Linked List",d:"E",h:["You could count the nodes, then walk half way. Can you do it in one walk?", "Slow and fast pointers: slow moves 1 step, fast moves 2. When fast reaches the end, slow is in the middle.", "slow = fast = head; while fast and fast.next: slow = slow.next; fast = fast.next.next. Return slow."],code:"class Solution:\n    def middleNode(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        slow = fast = head\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n        return slow"},
+{id:"remove-linked-list-elements",t:"Remove Linked List Elements",d:"E",h:["To remove a node, the node before it must skip over it. What if the head itself needs removing?", "Put a dummy node in front of head. Then every real node has a node before it.", "cur = dummy. While cur.next: if cur.next.val == val: cur.next = cur.next.next; else cur = cur.next. Return dummy.next."],code:"class Solution:\n    def removeElements(self, head: Optional[ListNode], val: int) -> Optional[ListNode]:\n        dummy = ListNode(0, head)\n        cur = dummy\n        while cur.next:\n            if cur.next.val == val:\n                cur.next = cur.next.next\n            else:\n                cur = cur.next\n        return dummy.next"},
+{id:"palindrome-linked-list",t:"Palindrome Linked List",d:"E",h:["A linked list can't be read backwards easily. What if you copy the values into a Python list first?", "Copy values into a list, then check vals == vals[::-1]. That's O(n) time and O(n) space, a fine first answer.", "For O(1) space: find the middle (slow/fast), reverse the second half, then compare the two halves node by node."],code:"class Solution:\n    def isPalindrome(self, head: Optional[ListNode]) -> bool:\n        vals = []\n        while head:\n            vals.append(head.val)\n            head = head.next\n        return vals == vals[::-1]"},
+{id:"intersection-of-two-linked-lists",t:"Intersection of Two Linked Lists",d:"E",h:["A set of nodes from list A, then walk list B looking for one, works. Can you do it without extra memory?", "The lists may have different lengths before they meet. If each walker covers A + B, both walk the same total distance.", "a, b = headA, headB. While a is not b: a = a.next if a else headB; b = b.next if b else headA. Return a (None if they never meet)."],code:"class Solution:\n    def getIntersectionNode(self, headA: ListNode, headB: ListNode) -> Optional[ListNode]:\n        a, b = headA, headB\n        while a is not b:\n            a = a.next if a else headB\n            b = b.next if b else headA\n        return a"},
+{id:"remove-nth-node-from-end-of-list",t:"Remove Nth Node From End of List",d:"M",h:["If you knew the length, this would be easy. Can you find the node in a single pass?","The gap trick: move a fast pointer n steps ahead, then move both together. When fast reaches the end, slow is just before the node to remove.","Start both at a dummy node before head. Move fast n steps. While fast.next: move both. Then slow.next = slow.next.next. Return dummy.next."],code:`class Solution:
+    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:
+        dummy = ListNode(0, head)
+        slow = fast = dummy
+        for _ in range(n):
+            fast = fast.next
+        while fast.next:
+            slow = slow.next
+            fast = fast.next
+        slow.next = slow.next.next
+        return dummy.next`},
+{id:"reorder-list",t:"Reorder List",d:"M",h:["The result goes first, last, second, second-last… so the back half is read backwards.","Combine three things you already know: find the middle (slow/fast), reverse the second half, then merge the two halves alternately.","Find middle; cut after it. Reverse the second half. Then weave: save both nexts, point first → second → old first.next, and advance both."],code:`class Solution:
+    def reorderList(self, head: Optional[ListNode]) -> None:
+        slow, fast = head, head.next
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+        second = slow.next
+        slow.next = None
+        prev = None                      # reverse second half
+        while second:
+            nxt = second.next
+            second.next = prev
+            prev = second
+            second = nxt
+        first, second = head, prev       # weave
+        while second:
+            t1, t2 = first.next, second.next
+            first.next = second
+            second.next = t1
+            first, second = t1, t2`},
+{id:"merge-k-sorted-lists",t:"Merge k Sorted Lists",d:"H",h:["You can merge two sorted lists. With k lists, at every step you need: which of the k current heads is smallest?","A min-heap holding the current head of each list gives you the smallest one in O(log k).","Push (val, i, node) for each head (i breaks ties, since nodes can't be compared). Pop the smallest, attach it, push its next. O(N log k)."],code:`import heapq
+
+class Solution:
+    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:
+        heap = []
+        for i, node in enumerate(lists):
+            if node:
+                heapq.heappush(heap, (node.val, i, node))
+        dummy = tail = ListNode()
+        while heap:
+            _, i, node = heapq.heappop(heap)
+            tail.next = node
+            tail = node
+            if node.next:
+                heapq.heappush(heap, (node.next.val, i, node.next))
+        return dummy.next`}
+]},
+{id:"trees",name:"Trees",idea:"Almost every tree problem is: solve it for the left subtree, solve it for the right subtree, combine at the node. Trust the recursion, and always write the empty-tree case first.",probs:[
+{id:"invert-binary-tree",t:"Invert Binary Tree",d:"E",h:["Inverting = swapping the left and right child at every single node.","Recursion: invert the left subtree, invert the right subtree, then swap them.","If root is None return None. root.left, root.right = invert(root.right), invert(root.left). Return root."],code:`class Solution:
+    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:
+        if not root:
+            return None
+        root.left, root.right = self.invertTree(root.right), self.invertTree(root.left)
+        return root`},
+{id:"maximum-depth-of-binary-tree",t:"Maximum Depth of Binary Tree",d:"E",h:["The depth of a tree is 1 + the depth of its deeper child.","Base case: an empty tree has depth 0.","return 0 if not root else 1 + max(depth(root.left), depth(root.right))."],code:`class Solution:
+    def maxDepth(self, root: Optional[TreeNode]) -> int:
+        if not root:
+            return 0
+        return 1 + max(self.maxDepth(root.left), self.maxDepth(root.right))`},
+{id:"same-tree",t:"Same Tree",d:"E",h:["Two trees are equal if the roots match and both pairs of subtrees match.","Recursion, with base cases for None: both None is equal, only one None is not.","If not p and not q: True. If not p or not q or p.val != q.val: False. Return same(p.left, q.left) and same(p.right, q.right)."],code:`class Solution:
+    def isSameTree(self, p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:
+        if not p and not q:
+            return True
+        if not p or not q or p.val != q.val:
+            return False
+        return self.isSameTree(p.left, q.left) and self.isSameTree(p.right, q.right)`},
+{id:"diameter-of-binary-tree",t:"Diameter of Binary Tree",d:"E",h:["The longest path has a highest node where it bends, going down the left side and down the right side.","At each node, the path through it = height(left) + height(right). Compute heights with DFS and keep the best as you go.","def h(node): if not node return 0; l, r = h(left), h(right); best = max(best, l + r); return 1 + max(l, r)."],code:`class Solution:
+    def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:
+        best = 0
+        def height(node):
+            nonlocal best
+            if not node:
+                return 0
+            l, r = height(node.left), height(node.right)
+            best = max(best, l + r)
+            return 1 + max(l, r)
+        height(root)
+        return best`},
+{id:"symmetric-tree",t:"Symmetric Tree",d:"E",h:["A tree is symmetric if its left side is a mirror image of its right side.", "Write a helper mirror(a, b) that compares two subtrees: outer children with outer, inner with inner.", "mirror(a, b): both None: True; one None or values differ: False; return mirror(a.left, b.right) and mirror(a.right, b.left)."],code:"class Solution:\n    def isSymmetric(self, root: Optional[TreeNode]) -> bool:\n        def mirror(a, b):\n            if not a and not b:\n                return True\n            if not a or not b or a.val != b.val:\n                return False\n            return mirror(a.left, b.right) and mirror(a.right, b.left)\n        return mirror(root.left, root.right)"},
+{id:"path-sum",t:"Path Sum",d:"E",h:["As you walk down from the root, how much of the target is still left to find?", "Pass target − node.val down to the children. At a leaf, check whether what's left equals the leaf's value.", "If not root: False. If it's a leaf: return root.val == targetSum. Else recurse on both children with targetSum − root.val, joined with or."],code:"class Solution:\n    def hasPathSum(self, root: Optional[TreeNode], targetSum: int) -> bool:\n        if not root:\n            return False\n        if not root.left and not root.right:\n            return root.val == targetSum\n        rest = targetSum - root.val\n        return self.hasPathSum(root.left, rest) or self.hasPathSum(root.right, rest)"},
+{id:"balanced-binary-tree",t:"Balanced Binary Tree",d:"E",h:["Balanced means at every node, the left and right heights differ by at most 1.", "Compute heights bottom-up with one DFS. Return a special value (like −1) as soon as something is unbalanced.", "h(node): None → 0; l, r = h(left), h(right); if l == −1 or r == −1 or abs(l − r) > 1: return −1; else 1 + max(l, r). Answer: h(root) != −1."],code:"class Solution:\n    def isBalanced(self, root: Optional[TreeNode]) -> bool:\n        def h(node):\n            if not node:\n                return 0\n            l, r = h(node.left), h(node.right)\n            if l == -1 or r == -1 or abs(l - r) > 1:\n                return -1\n            return 1 + max(l, r)\n        return h(root) != -1"},
+{id:"subtree-of-another-tree",t:"Subtree of Another Tree",d:"E",h:["You already solved Same Tree. Where could subRoot be hiding inside root?", "At every node of root, ask: is the tree starting here the same as subRoot?", "If not root: False. If isSame(root, subRoot): True. Else check root.left or root.right. O(m × n), fine here."],code:"class Solution:\n    def isSubtree(self, root: Optional[TreeNode], subRoot: Optional[TreeNode]) -> bool:\n        def same(a, b):\n            if not a and not b:\n                return True\n            if not a or not b or a.val != b.val:\n                return False\n            return same(a.left, b.left) and same(a.right, b.right)\n        if not root:\n            return False\n        return same(root, subRoot) or self.isSubtree(root.left, subRoot) or self.isSubtree(root.right, subRoot)"},
+{id:"lowest-common-ancestor-of-a-binary-search-tree",t:"Lowest Common Ancestor of a BST",d:"M",h:["In a BST, smaller values live on the left and larger on the right. Where do p and q go separate ways?","Start at the root. If both are smaller, go left. If both are larger, go right. Otherwise you've found the split.","Loop: if p.val and q.val < node.val: node = node.left; elif both > node.val: node = node.right; else return node. O(height)."],code:`class Solution:
+    def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':
+        node = root
+        while node:
+            if p.val < node.val and q.val < node.val:
+                node = node.left
+            elif p.val > node.val and q.val > node.val:
+                node = node.right
+            else:
+                return node`},
+{id:"binary-tree-level-order-traversal",t:"Binary Tree Level Order Traversal",d:"M",h:["Level by level means breadth first. Which structure hands things back in the order they arrived?","A queue (collections.deque). In each round, process exactly len(queue) nodes: that's one level.","q = deque([root]). While q: level = []; for _ in range(len(q)): pop left, record val, push children. Append level."],code:`from collections import deque
+
+class Solution:
+    def levelOrder(self, root: Optional[TreeNode]) -> List[List[int]]:
+        if not root:
+            return []
+        res, q = [], deque([root])
+        while q:
+            level = []
+            for _ in range(len(q)):
+                node = q.popleft()
+                level.append(node.val)
+                if node.left: q.append(node.left)
+                if node.right: q.append(node.right)
+            res.append(level)
+        return res`},
+{id:"validate-binary-search-tree",t:"Validate Binary Search Tree",d:"M",h:["Checking only left.val < node.val < right.val isn't enough. Why? A deep node must respect every ancestor, not just its parent.","Pass down an allowed range (low, high). Going left tightens high; going right tightens low.","def ok(node, lo, hi): None is fine; if not lo < node.val < hi: False; return ok(left, lo, node.val) and ok(right, node.val, hi). Start with (−inf, inf)."],code:`class Solution:
+    def isValidBST(self, root: Optional[TreeNode]) -> bool:
+        def ok(node, lo, hi):
+            if not node:
+                return True
+            if not (lo < node.val < hi):
+                return False
+            return ok(node.left, lo, node.val) and ok(node.right, node.val, hi)
+        return ok(root, float('-inf'), float('inf'))`},
+{id:"kth-smallest-element-in-a-bst",t:"Kth Smallest Element in a BST",d:"M",h:["If you visit a BST in the order left, node, right, what order do the values come out in?","In-order traversal gives values in sorted order. Just stop at the k-th one.","Iterative: push all the way left; pop a node, k −= 1, return its value when k == 0; then move to its right child."],code:`class Solution:
+    def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:
+        stack, node = [], root
+        while stack or node:
+            while node:
+                stack.append(node)
+                node = node.left
+            node = stack.pop()
+            k -= 1
+            if k == 0:
+                return node.val
+            node = node.right`},
+{id:"binary-tree-maximum-path-sum",t:"Binary Tree Maximum Path Sum",d:"H",h:["It's Diameter of Binary Tree again, but adding node values (which can be negative) instead of counting edges.","At each node, compute the best one-branch gain going downward. A negative branch only hurts, so treat it as 0.","l, r = max(0, gain(left)), max(0, gain(right)); best = max(best, node.val + l + r); return node.val + max(l, r). Start best at −inf."],code:`class Solution:
+    def maxPathSum(self, root: Optional[TreeNode]) -> int:
+        best = float('-inf')
+        def gain(node):
+            nonlocal best
+            if not node:
+                return 0
+            l = max(0, gain(node.left))
+            r = max(0, gain(node.right))
+            best = max(best, node.val + l + r)
+            return node.val + max(l, r)
+        gain(root)
+        return best`}
+]},
+{id:"heap",name:"Heap / priority queue",idea:"A heap gives you the smallest (or largest) item fast, even as items keep arriving. Think of it for \"top k\", \"k-th largest\", and \"always process the cheapest next\". Python's heapq is a min-heap; store negatives for a max-heap.",probs:[
+{id:"take-gifts-from-the-richest-pile",t:"Take Gifts From the Richest Pile",d:"E",h:["Every second you need the biggest pile. Searching the whole list each time is slow if k is large.", "A max-heap gives the biggest pile quickly. heapq is a min-heap, so store negatives.", "Repeat k times: pop the biggest, push back its floor square root (math.isqrt). Return the sum of what's left."],code:"import heapq, math\n\nclass Solution:\n    def pickGifts(self, gifts: List[int], k: int) -> int:\n        heap = [-g for g in gifts]\n        heapq.heapify(heap)\n        for _ in range(k):\n            g = -heapq.heappop(heap)\n            heapq.heappush(heap, -math.isqrt(g))\n        return -sum(heap)"},
+{id:"kth-largest-element-in-a-stream",t:"Kth Largest Element in a Stream",d:"E",h:["You only care about the k largest numbers. The k-th largest is the smallest of those k.","Keep a min-heap of size k. Its top, heap[0], is always the answer.","On add: push the value; if the heap has more than k items, pop the smallest. Return heap[0]."],code:`import heapq
+
+class KthLargest:
+    def __init__(self, k: int, nums: List[int]):
+        self.k = k
+        self.heap = nums
+        heapq.heapify(self.heap)
+        while len(self.heap) > k:
+            heapq.heappop(self.heap)
+
+    def add(self, val: int) -> int:
+        heapq.heappush(self.heap, val)
+        if len(self.heap) > self.k:
+            heapq.heappop(self.heap)
+        return self.heap[0]`},
+{id:"last-stone-weight",t:"Last Stone Weight",d:"E",h:["Every round you need the two heaviest stones. What gives you the largest item quickly?","A max-heap. heapq is a min-heap, so store negative weights.","Heapify the negatives. While more than one stone: pop two; if they differ, push back the difference. Return the last stone or 0."],code:`import heapq
+
+class Solution:
+    def lastStoneWeight(self, stones: List[int]) -> int:
+        heap = [-s for s in stones]
+        heapq.heapify(heap)
+        while len(heap) > 1:
+            a = -heapq.heappop(heap)
+            b = -heapq.heappop(heap)
+            if a != b:
+                heapq.heappush(heap, -(a - b))
+        return -heap[0] if heap else 0`},
+{id:"relative-ranks",t:"Relative Ranks",d:"E",h:["You need athletes in order from best to worst score, but the answer must be in the original order.", "Pull athletes out best-first with a max-heap (or sort), and write each rank at the athlete's original index.", "Heap of (−score, index). Pop one by one; place 1, 2, 3 get the medal names, the rest get str(place)."],code:"import heapq\n\nclass Solution:\n    def findRelativeRanks(self, score: List[int]) -> List[str]:\n        heap = [(-s, i) for i, s in enumerate(score)]\n        heapq.heapify(heap)\n        medals = [\"Gold Medal\", \"Silver Medal\", \"Bronze Medal\"]\n        res = [\"\"] * len(score)\n        place = 1\n        while heap:\n            _, i = heapq.heappop(heap)\n            res[i] = medals[place - 1] if place <= 3 else str(place)\n            place += 1\n        return res"},
+{id:"the-k-weakest-rows-in-a-matrix",t:"The K Weakest Rows in a Matrix",d:"E",h:["Each row's strength is its number of soldiers (1s). Ties are broken by the row index.", "Turn each row into a pair (soldiers, index). Python compares tuples item by item, so ties sort by index for free.", "heapq.nsmallest(k, ((sum(row), i) for i, row in enumerate(mat))) and keep the indexes. O(m·n + m log k)."],code:"import heapq\n\nclass Solution:\n    def kWeakestRows(self, mat: List[List[int]], k: int) -> List[int]:\n        pairs = ((sum(row), i) for i, row in enumerate(mat))\n        return [i for _, i in heapq.nsmallest(k, pairs)]"},
+{id:"k-closest-points-to-origin",t:"K Closest Points to Origin",d:"M",h:["You don't need the square root to compare distances: comparing x² + y² is enough.","Keep the k closest seen so far in a max-heap of size k, so the farthest of them is easy to throw out.","Push (−(x² + y²), x, y); if the heap grows past k, pop. What's left are the k closest. O(n log k)."],code:`import heapq
+
+class Solution:
+    def kClosest(self, points: List[List[int]], k: int) -> List[List[int]]:
+        heap = []
+        for x, y in points:
+            heapq.heappush(heap, (-(x * x + y * y), x, y))
+            if len(heap) > k:
+                heapq.heappop(heap)
+        return [[x, y] for _, x, y in heap]`},
+{id:"task-scheduler",t:"Task Scheduler",d:"M",h:["The most frequent task sets the pace. Picture placing it first, with gaps of n slots between copies.","If the top frequency is f, there are f − 1 full blocks of length n + 1, then one final block containing every task that also has frequency f.","answer = max(len(tasks), (f − 1)·(n + 1) + number_of_tasks_with_frequency_f). The max covers the case where there are enough tasks to fill every gap."],code:`from collections import Counter
+
+class Solution:
+    def leastInterval(self, tasks: List[str], n: int) -> int:
+        counts = Counter(tasks).values()
+        f = max(counts)
+        top = sum(1 for c in counts if c == f)
+        return max(len(tasks), (f - 1) * (n + 1) + top)`},
+{id:"find-median-from-data-stream",t:"Find Median from Data Stream",d:"H",h:["The median only needs the middle. Imagine splitting the numbers into a smaller half and a larger half.","Two heaps: a max-heap for the small half (store negatives) and a min-heap for the large half. Keep their sizes balanced.","addNum: push to small; move small's largest to large; if large is now bigger, move its smallest back. findMedian: if small is bigger, its top; else the average of both tops."],code:`import heapq
+
+class MedianFinder:
+    def __init__(self):
+        self.small = []  # max-heap (negatives)
+        self.large = []  # min-heap
+
+    def addNum(self, num: int) -> None:
+        heapq.heappush(self.small, -num)
+        heapq.heappush(self.large, -heapq.heappop(self.small))
+        if len(self.large) > len(self.small):
+            heapq.heappush(self.small, -heapq.heappop(self.large))
+
+    def findMedian(self) -> float:
+        if len(self.small) > len(self.large):
+            return -self.small[0]
+        return (-self.small[0] + self.large[0]) / 2`}
+]},
+{id:"backtrack",name:"Backtracking",idea:"Build a candidate one choice at a time; when it's complete, record it; then undo the last choice and try the next. Template: choose, explore (recurse), un-choose.",probs:[
+{id:"binary-tree-paths",t:"Binary Tree Paths",d:"E",h:["Every path starts at the root and ends at a leaf. Walk down, remembering the nodes on the way.", "DFS with a path list: append the node going in, pop it coming out. That's backtracking in its simplest form.", "dfs(node): append str(node.val); if leaf, record '->'.join(path); else recurse into existing children; then pop."],code:"class Solution:\n    def binaryTreePaths(self, root: Optional[TreeNode]) -> List[str]:\n        res, path = [], []\n        def dfs(node):\n            path.append(str(node.val))\n            if not node.left and not node.right:\n                res.append(\"->\".join(path))\n            if node.left:\n                dfs(node.left)\n            if node.right:\n                dfs(node.right)\n            path.pop()\n        dfs(root)\n        return res"},
+{id:"sum-of-all-subset-xor-totals",t:"Sum of All Subset XOR Totals",d:"E",h:["You need every subset. For each number, the choice is: in the subset or not.", "Recursion dfs(i, cur), where cur is the XOR of the numbers chosen so far.", "dfs(i, cur): if i == n return cur; return dfs(i + 1, cur ^ nums[i]) + dfs(i + 1, cur). Answer dfs(0, 0)."],code:"class Solution:\n    def subsetXORSum(self, nums: List[int]) -> int:\n        def dfs(i, cur):\n            if i == len(nums):\n                return cur\n            return dfs(i + 1, cur ^ nums[i]) + dfs(i + 1, cur)\n        return dfs(0, 0)"},
+{id:"subsets",t:"Subsets",d:"M",h:["For each number there are two choices: include it or leave it out. That gives 2ⁿ subsets.","A recursive function decides element i, using a shared path list that you append to and pop from.","dfs(i): if i == len(nums): record a copy of path. Else: append nums[i], dfs(i + 1), pop, dfs(i + 1)."],code:`class Solution:
+    def subsets(self, nums: List[int]) -> List[List[int]]:
+        res, path = [], []
+        def dfs(i):
+            if i == len(nums):
+                res.append(path[:])
+                return
+            path.append(nums[i])     # take it
+            dfs(i + 1)
+            path.pop()               # leave it
+            dfs(i + 1)
+        dfs(0)
+        return res`},
+{id:"combination-sum",t:"Combination Sum",d:"M",h:["Numbers can be reused. To avoid listing both [2, 3] and [3, 2], only pick from the current position onward.","dfs(start, remaining): try each candidate from start; recurse with the same index, because reuse is allowed.","Stop when remaining == 0 (record path) or < 0. Sort candidates first so you can break the loop early once a candidate is too big."],code:`class Solution:
+    def combinationSum(self, candidates: List[int], target: int) -> List[List[int]]:
+        candidates.sort()
+        res, path = [], []
+        def dfs(start, remain):
+            if remain == 0:
+                res.append(path[:])
+                return
+            for i in range(start, len(candidates)):
+                c = candidates[i]
+                if c > remain:
+                    break
+                path.append(c)
+                dfs(i, remain - c)   # i, not i + 1: reuse allowed
+                path.pop()
+        dfs(0, target)
+        return res`},
+{id:"permutations",t:"Permutations",d:"M",h:["Pick a first number, then arrange the rest. Pick a second, then arrange the rest…","Keep track of which numbers are used. Add an unused number to the path, recurse, then undo.","When len(path) == len(nums), record a copy. Otherwise loop over nums, skip used ones, choose, recurse, un-choose."],code:`class Solution:
+    def permute(self, nums: List[int]) -> List[List[int]]:
+        res, path, used = [], [], [False] * len(nums)
+        def dfs():
+            if len(path) == len(nums):
+                res.append(path[:])
+                return
+            for i, x in enumerate(nums):
+                if used[i]:
+                    continue
+                used[i] = True
+                path.append(x)
+                dfs()
+                path.pop()
+                used[i] = False
+        dfs()
+        return res`},
+{id:"word-search",t:"Word Search",d:"M",h:["Start from every cell that matches the first letter and try to walk out the rest of the word.","DFS to the 4 neighbours. Mark a cell as used on the way in and unmark it on the way out: that's the backtrack.","dfs(r, c, i): if i == len(word): True. If out of bounds or board[r][c] != word[i]: False. Mark '#', try 4 directions, restore the letter, return the result."],code:`class Solution:
+    def exist(self, board: List[List[str]], word: str) -> bool:
+        rows, cols = len(board), len(board[0])
+        def dfs(r, c, i):
+            if i == len(word):
+                return True
+            if r < 0 or c < 0 or r >= rows or c >= cols or board[r][c] != word[i]:
+                return False
+            tmp, board[r][c] = board[r][c], '#'
+            found = (dfs(r + 1, c, i + 1) or dfs(r - 1, c, i + 1) or
+                     dfs(r, c + 1, i + 1) or dfs(r, c - 1, i + 1))
+            board[r][c] = tmp
+            return found
+        return any(dfs(r, c, 0) for r in range(rows) for c in range(cols))`},
+{id:"n-queens",t:"N-Queens",d:"H",h:["Each row holds exactly one queen. So go row by row and choose a column for each.","A queen attacks its column and two diagonals. Cells on one diagonal share r − c; on the other diagonal they share r + c. Keep three sets.","place(r): if r == n, record the board. For each c not attacked: add to the sets, mark 'Q', place(r + 1), then undo all of it."],code:`class Solution:
+    def solveNQueens(self, n: int) -> List[List[str]]:
+        res = []
+        board = [['.'] * n for _ in range(n)]
+        cols, diag, anti = set(), set(), set()
+        def place(r):
+            if r == n:
+                res.append([''.join(row) for row in board])
+                return
+            for c in range(n):
+                if c in cols or r - c in diag or r + c in anti:
+                    continue
+                cols.add(c); diag.add(r - c); anti.add(r + c)
+                board[r][c] = 'Q'
+                place(r + 1)
+                board[r][c] = '.'
+                cols.remove(c); diag.remove(r - c); anti.remove(r + c)
+        place(0)
+        return res`}
+]},
+{id:"graphs",name:"Graphs",idea:"Grids, maps, and dependencies are graphs. DFS explores everything reachable; BFS explores in rings and finds shortest paths in unweighted graphs. Always keep a visited set.",probs:[
+{id:"find-center-of-star-graph",t:"Find Center of Star Graph",d:"E",h:["In a star, the center is connected to every other node, so it appears in every edge.", "You only need two edges: the center is the node they share.", "a, b = edges[0]; return a if a in edges[1] else b. O(1)."],code:"class Solution:\n    def findCenter(self, edges: List[List[int]]) -> int:\n        a, b = edges[0]\n        return a if a in edges[1] else b"},
+{id:"find-the-town-judge",t:"Find the Town Judge",d:"E",h:["The judge trusts nobody and is trusted by everyone else (n − 1 people). Think in arrows: who points at whom?", "Give each person a score: +1 for every trust received, −1 for every trust given.", "score[b] += 1 and score[a] −= 1 for each [a, b]. Return the person with score n − 1, or −1. O(n + trust)."],code:"class Solution:\n    def findJudge(self, n: int, trust: List[List[int]]) -> int:\n        score = [0] * (n + 1)\n        for a, b in trust:\n            score[a] -= 1\n            score[b] += 1\n        for p in range(1, n + 1):\n            if score[p] == n - 1:\n                return p\n        return -1"},
+{id:"flood-fill",t:"Flood Fill",d:"E",h:["It's the paint bucket tool. Start from one pixel and spread to touching pixels of the same original colour.", "DFS (or BFS) from (sr, sc) in 4 directions, repainting as you go. Watch out: if the new colour equals the old one, stop immediately.", "old = image[sr][sc]; if old == color return image. dfs(r, c): if in bounds and image[r][c] == old: paint it and recurse on 4 neighbours."],code:"class Solution:\n    def floodFill(self, image: List[List[int]], sr: int, sc: int, color: int) -> List[List[int]]:\n        old = image[sr][sc]\n        if old == color:\n            return image\n        rows, cols = len(image), len(image[0])\n        stack = [(sr, sc)]\n        while stack:\n            r, c = stack.pop()\n            if 0 <= r < rows and 0 <= c < cols and image[r][c] == old:\n                image[r][c] = color\n                stack += [(r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)]\n        return image"},
+{id:"find-if-path-exists-in-graph",t:"Find if Path Exists in Graph",d:"E",h:["You're given a list of edges. First turn it into something that tells you each node's neighbours quickly.", "Build an adjacency list, then explore from source with DFS or BFS, keeping a visited set.", "graph[a].append(b) and graph[b].append(a). Stack = [source]; pop, return True on destination, push unseen neighbours. Return False."],code:"class Solution:\n    def validPath(self, n: int, edges: List[List[int]], source: int, destination: int) -> bool:\n        graph = [[] for _ in range(n)]\n        for a, b in edges:\n            graph[a].append(b)\n            graph[b].append(a)\n        seen = {source}\n        stack = [source]\n        while stack:\n            node = stack.pop()\n            if node == destination:\n                return True\n            for nb in graph[node]:\n                if nb not in seen:\n                    seen.add(nb)\n                    stack.append(nb)\n        return False"},
+{id:"number-of-islands",t:"Number of Islands",d:"M",h:["When you step on land you haven't seen, you've found a new island. Then you must avoid counting the same island again.","For each '1': add one to the count, then flood-fill (DFS or BFS) the whole connected island, turning it into '0'.","Scan every cell. On '1': count += 1 and use a stack to sink all connected '1's (4 directions). O(rows × cols)."],code:`class Solution:
+    def numIslands(self, grid: List[List[str]]) -> int:
+        rows, cols = len(grid), len(grid[0])
+        count = 0
+        for r in range(rows):
+            for c in range(cols):
+                if grid[r][c] != '1':
+                    continue
+                count += 1
+                stack = [(r, c)]
+                grid[r][c] = '0'
+                while stack:
+                    i, j = stack.pop()
+                    for x, y in ((i+1, j), (i-1, j), (i, j+1), (i, j-1)):
+                        if 0 <= x < rows and 0 <= y < cols and grid[x][y] == '1':
+                            grid[x][y] = '0'
+                            stack.append((x, y))
+        return count`},
+{id:"clone-graph",t:"Clone Graph",d:"M",h:["Each node must be copied exactly once, even though you can reach it many times (graphs can loop).","Keep a dict from old node to its copy. That dict is also your visited set.","dfs(node): if it's in the dict, return the copy. Otherwise create the copy, store it, then append dfs(nb) for every neighbour. Return the copy."],code:`class Solution:
+    def cloneGraph(self, node: Optional['Node']) -> Optional['Node']:
+        copies = {}
+        def dfs(n):
+            if n in copies:
+                return copies[n]
+            copy = Node(n.val)
+            copies[n] = copy
+            for nb in n.neighbors:
+                copy.neighbors.append(dfs(nb))
+            return copy
+        return dfs(node) if node else None`},
+{id:"rotting-oranges",t:"Rotting Oranges",d:"M",h:["The rot spreads one step per minute from every rotten orange at the same time. That's spreading in rings.","Multi-source BFS: put every rotten orange in the queue at the start. Each BFS level is one minute.","Count fresh oranges. While the queue has items and fresh > 0: process one level, rot neighbours, fresh −= 1 each, minutes += 1. Return minutes if fresh == 0 else −1."],code:`from collections import deque
+
+class Solution:
+    def orangesRotting(self, grid: List[List[int]]) -> int:
+        rows, cols = len(grid), len(grid[0])
+        q, fresh = deque(), 0
+        for r in range(rows):
+            for c in range(cols):
+                if grid[r][c] == 2:
+                    q.append((r, c))
+                elif grid[r][c] == 1:
+                    fresh += 1
+        minutes = 0
+        while q and fresh:
+            for _ in range(len(q)):
+                i, j = q.popleft()
+                for x, y in ((i+1, j), (i-1, j), (i, j+1), (i, j-1)):
+                    if 0 <= x < rows and 0 <= y < cols and grid[x][y] == 1:
+                        grid[x][y] = 2
+                        fresh -= 1
+                        q.append((x, y))
+            minutes += 1
+        return minutes if fresh == 0 else -1`},
+{id:"course-schedule",t:"Course Schedule",d:"M",h:["Courses and prerequisites form a directed graph. When would it be impossible to finish everything?","Impossible exactly when there's a cycle. Topological sort (Kahn's algorithm) finds out.","Count incoming edges. Queue every course with 0 prerequisites. Pop, count it as taken, and lower its neighbours' counts, queueing any that hit 0. Answer: taken == numCourses."],code:`from collections import deque
+
+class Solution:
+    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:
+        graph = [[] for _ in range(numCourses)]
+        indeg = [0] * numCourses
+        for course, pre in prerequisites:
+            graph[pre].append(course)
+            indeg[course] += 1
+        q = deque(i for i in range(numCourses) if indeg[i] == 0)
+        taken = 0
+        while q:
+            cur = q.popleft()
+            taken += 1
+            for nxt in graph[cur]:
+                indeg[nxt] -= 1
+                if indeg[nxt] == 0:
+                    q.append(nxt)
+        return taken == numCourses`},
+{id:"word-ladder",t:"Word Ladder",d:"H",h:["Each word is a node, and words that differ by one letter are connected. You want the fewest steps: which search finds that?","BFS from beginWord. To find neighbours quickly, group words by patterns such as \"h*t\" (one letter replaced by a wildcard).","Build pattern → words from wordList. BFS with (word, steps); for each pattern of the word, visit unseen words in that group. Return steps + 1 on endWord, 0 if never reached."],code:`from collections import defaultdict, deque
+
+class Solution:
+    def ladderLength(self, beginWord: str, endWord: str, wordList: List[str]) -> int:
+        if endWord not in wordList:
+            return 0
+        L = len(beginWord)
+        groups = defaultdict(list)
+        for w in wordList:
+            for i in range(L):
+                groups[w[:i] + '*' + w[i+1:]].append(w)
+        q = deque([(beginWord, 1)])
+        seen = {beginWord}
+        while q:
+            word, steps = q.popleft()
+            for i in range(L):
+                for nb in groups[word[:i] + '*' + word[i+1:]]:
+                    if nb == endWord:
+                        return steps + 1
+                    if nb not in seen:
+                        seen.add(nb)
+                        q.append((nb, steps + 1))
+        return 0`}
+]},
+{id:"dp1",name:"1-D dynamic programming",idea:"Define what dp[i] means in plain words, write how it builds from smaller answers, and fill it in order. If you can write the recursive solution, add memo and you're there.",probs:[
+{id:"fibonacci-number",t:"Fibonacci Number",d:"E",h:["F(n) = F(n − 1) + F(n − 2). The plain recursion works, but it recomputes the same values again and again.", "Build up from the bottom: you only ever need the last two numbers.", "a, b = 0, 1; repeat n times: a, b = b, a + b. Return a. O(n), O(1). This is the seed of every DP problem."],code:"class Solution:\n    def fib(self, n: int) -> int:\n        a, b = 0, 1\n        for _ in range(n):\n            a, b = b, a + b\n        return a"},
+{id:"n-th-tribonacci-number",t:"N-th Tribonacci Number",d:"E",h:["Like Fibonacci, but each number is the sum of the previous three.", "Keep three variables and slide them forward.", "a, b, c = 0, 1, 1; repeat n times: a, b, c = b, c, a + b + c. Return a."],code:"class Solution:\n    def tribonacci(self, n: int) -> int:\n        a, b, c = 0, 1, 1\n        for _ in range(n):\n            a, b, c = b, c, a + b + c\n        return a"},
+{id:"climbing-stairs",t:"Climbing Stairs",d:"E",h:["To reach step n, your last move came from step n − 1 or from step n − 2.","ways(n) = ways(n − 1) + ways(n − 2). It's Fibonacci! Don't recompute the same values.","Keep two variables: a, b = 1, 1. Repeat n times: a, b = b, a + b. Return a. O(n), O(1)."],code:`class Solution:
+    def climbStairs(self, n: int) -> int:
+        a, b = 1, 1
+        for _ in range(n):
+            a, b = b, a + b
+        return a`},
+{id:"min-cost-climbing-stairs",t:"Min Cost Climbing Stairs",d:"E",h:["Climbing Stairs again, but now each step has a price. To stand on step i, you came from i − 1 or i − 2.", "cost_to_reach(i) = min(cost_to_reach(i − 1) + cost[i − 1], cost_to_reach(i − 2) + cost[i − 2]). Steps 0 and 1 are free to start on.", "a = b = 0 (reach cost of the two previous steps). For i from 2 to n: a, b = b, min(b + cost[i − 1], a + cost[i − 2]). Return b."],code:"class Solution:\n    def minCostClimbingStairs(self, cost: List[int]) -> int:\n        a = b = 0\n        for i in range(2, len(cost) + 1):\n            a, b = b, min(b + cost[i - 1], a + cost[i - 2])\n        return b"},
+{id:"counting-bits",t:"Counting Bits",d:"E",h:["Write a few numbers in binary. How does the binary of i relate to the binary of i // 2?", "i // 2 is i with its last bit removed. So bits(i) = bits(i // 2) + (last bit of i).", "dp = [0] * (n + 1); for i from 1: dp[i] = dp[i >> 1] + (i & 1). O(n)."],code:"class Solution:\n    def countBits(self, n: int) -> List[int]:\n        dp = [0] * (n + 1)\n        for i in range(1, n + 1):\n            dp[i] = dp[i >> 1] + (i & 1)\n        return dp"},
+{id:"house-robber",t:"House Robber",d:"M",h:["At every house you choose: rob it (and you couldn't have robbed the previous one), or skip it.","best(i) = max(best(i − 1), best(i − 2) + nums[i]).","You only need the last two values: for n in nums: prev2, prev1 = prev1, max(prev1, prev2 + n). Return prev1."],code:`class Solution:
+    def rob(self, nums: List[int]) -> int:
+        prev2 = prev1 = 0
+        for n in nums:
+            prev2, prev1 = prev1, max(prev1, prev2 + n)
+        return prev1`},
+{id:"coin-change",t:"Coin Change",d:"M",h:["Grabbing the biggest coin first fails: with coins [1, 3, 4] and amount 6, greedy uses 3 coins but 3 + 3 uses 2. Solve smaller amounts first.","dp[a] = fewest coins to make amount a. dp[a] = 1 + min over coins of dp[a − coin].","dp = [inf] * (amount + 1); dp[0] = 0. Fill a from 1 to amount. Return dp[amount] or −1 if it's still inf. O(amount × coins)."],code:`class Solution:
+    def coinChange(self, coins: List[int], amount: int) -> int:
+        INF = float('inf')
+        dp = [0] + [INF] * amount
+        for a in range(1, amount + 1):
+            for c in coins:
+                if c <= a and dp[a - c] + 1 < dp[a]:
+                    dp[a] = dp[a - c] + 1
+        return dp[amount] if dp[amount] != INF else -1`},
+{id:"longest-increasing-subsequence",t:"Longest Increasing Subsequence",d:"M",h:["The longest increasing run ending at element i extends some earlier, smaller element.","O(n²) DP: dp[i] = 1 + max(dp[j]) for j < i with nums[j] < nums[i]. This is a perfectly good first answer.","Faster, O(n log n): keep tails, where tails[L] is the smallest possible ending of an increasing subsequence of length L + 1. For each x, bisect_left into tails and replace or append."],code:`from bisect import bisect_left
+
+class Solution:
+    def lengthOfLIS(self, nums: List[int]) -> int:
+        tails = []
+        for x in nums:
+            i = bisect_left(tails, x)
+            if i == len(tails):
+                tails.append(x)
+            else:
+                tails[i] = x
+        return len(tails)`},
+{id:"word-break",t:"Word Break",d:"M",h:["s can be split if some beginning piece is a dictionary word AND the rest can also be split.","dp[i] = True if the first i characters can be split into words. dp[0] = True (empty string).","For i from 1 to n: for each word w: if i >= len(w) and dp[i − len(w)] and s[i − len(w):i] == w, set dp[i] = True. Return dp[n]."],code:`class Solution:
+    def wordBreak(self, s: str, wordDict: List[str]) -> bool:
+        n = len(s)
+        dp = [True] + [False] * n
+        for i in range(1, n + 1):
+            for w in wordDict:
+                L = len(w)
+                if L <= i and dp[i - L] and s[i - L:i] == w:
+                    dp[i] = True
+                    break
+        return dp[n]`}
+]},
+{id:"dp2",name:"2-D dynamic programming",idea:"Same idea as 1-D, but the state needs two numbers: a grid position, or a position in each of two strings. Draw the table for a tiny example and fill it by hand once.",probs:[
+{id:"pascals-triangle",t:"Pascal's Triangle",d:"E",h:["Each number is the sum of the two numbers just above it. The edges are always 1.", "Build row by row. Row r has r + 1 numbers and depends only on the row above.", "row = [1] + [prev[j] + prev[j + 1] for j in range(len(prev) − 1)] + [1]. Collect numRows rows."],code:"class Solution:\n    def generate(self, numRows: int) -> List[List[int]]:\n        rows = [[1]]\n        for _ in range(numRows - 1):\n            prev = rows[-1]\n            rows.append([1] + [prev[j] + prev[j + 1] for j in range(len(prev) - 1)] + [1])\n        return rows"},
+{id:"pascals-triangle-ii",t:"Pascal's Triangle II",d:"E",h:["You only need one row, and each row depends only on the row before it.", "Keep a single list and rebuild it rowIndex times. No need to store the whole triangle.", "row = [1]; repeat rowIndex times: row = [1] + [row[j] + row[j + 1] for j in range(len(row) − 1)] + [1]."],code:"class Solution:\n    def getRow(self, rowIndex: int) -> List[int]:\n        row = [1]\n        for _ in range(rowIndex):\n            row = [1] + [row[j] + row[j + 1] for j in range(len(row) - 1)] + [1]\n        return row"},
+{id:"unique-paths",t:"Unique Paths",d:"M",h:["You can only arrive at a cell from the cell above or the cell on the left.","paths(r, c) = paths(r − 1, c) + paths(r, c − 1). The first row and first column are all 1.","One row array is enough: row = [1] * n. Repeat m − 1 times: for c from 1: row[c] += row[c − 1]. Return row[−1]."],code:`class Solution:
+    def uniquePaths(self, m: int, n: int) -> int:
+        row = [1] * n
+        for _ in range(m - 1):
+            for c in range(1, n):
+                row[c] += row[c - 1]
+        return row[-1]`},
+{id:"longest-common-subsequence",t:"Longest Common Subsequence",d:"M",h:["Compare one character from each string. If they match, they can both be part of the answer.","dp[i][j] = LCS of the first i chars of text1 and the first j chars of text2. Match: 1 + dp[i−1][j−1]. No match: drop a character from one string or the other.","Table of (m + 1) × (n + 1) zeros. dp[i][j] = dp[i−1][j−1] + 1 if equal, else max(dp[i−1][j], dp[i][j−1]). Return dp[m][n]. O(m·n)."],code:`class Solution:
+    def longestCommonSubsequence(self, text1: str, text2: str) -> int:
+        m, n = len(text1), len(text2)
+        dp = [[0] * (n + 1) for _ in range(m + 1)]
+        for i in range(1, m + 1):
+            for j in range(1, n + 1):
+                if text1[i - 1] == text2[j - 1]:
+                    dp[i][j] = dp[i - 1][j - 1] + 1
+                else:
+                    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+        return dp[m][n]`},
+{id:"edit-distance",t:"Edit Distance",d:"M",h:["Look at the last characters of both words. If they're equal, they cost nothing. If not, you must insert, delete or replace.","dp[i][j] = edits to turn the first i letters of word1 into the first j letters of word2. Base: dp[i][0] = i, dp[0][j] = j.","If equal: dp[i−1][j−1]. Else 1 + min(dp[i−1][j] (delete), dp[i][j−1] (insert), dp[i−1][j−1] (replace)). O(m·n)."],code:`class Solution:
+    def minDistance(self, word1: str, word2: str) -> int:
+        m, n = len(word1), len(word2)
+        dp = [[0] * (n + 1) for _ in range(m + 1)]
+        for i in range(m + 1):
+            dp[i][0] = i
+        for j in range(n + 1):
+            dp[0][j] = j
+        for i in range(1, m + 1):
+            for j in range(1, n + 1):
+                if word1[i - 1] == word2[j - 1]:
+                    dp[i][j] = dp[i - 1][j - 1]
+                else:
+                    dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])
+        return dp[m][n]`}
+]},
+{id:"greedy",name:"Greedy & intervals",idea:"Make the locally best choice and prove to yourself it never hurts. For interval problems, sort first (by start or by end) and the answer usually falls out of one pass.",probs:[
+{id:"assign-cookies",t:"Assign Cookies",d:"E",h:["Don't waste a big cookie on a child who would be happy with a small one.", "Sort children by greed and cookies by size. Give each child the smallest cookie that satisfies them.", "Two pointers i (child), j (cookie). If s[j] >= g[i]: i += 1. Always j += 1. Return i. O(n log n)."],code:"class Solution:\n    def findContentChildren(self, g: List[int], s: List[int]) -> int:\n        g.sort()\n        s.sort()\n        i = 0\n        for cookie in s:\n            if i < len(g) and cookie >= g[i]:\n                i += 1\n        return i"},
+{id:"lemonade-change",t:"Lemonade Change",d:"E",h:["You only ever hold $5 and $10 bills that matter. Track how many of each you have.", "For a $20, you can give $10 + $5 or $5 + $5 + $5. Which is the smarter choice to keep for later?", "Prefer $10 + $5, because $5 bills are more flexible. If you can't make change at any point, return False."],code:"class Solution:\n    def lemonadeChange(self, bills: List[int]) -> bool:\n        five = ten = 0\n        for b in bills:\n            if b == 5:\n                five += 1\n            elif b == 10:\n                if five == 0:\n                    return False\n                five -= 1\n                ten += 1\n            else:\n                if ten and five:\n                    ten -= 1\n                    five -= 1\n                elif five >= 3:\n                    five -= 3\n                else:\n                    return False\n        return True"},
+{id:"can-place-flowers",t:"Can Place Flowers",d:"E",h:["Walk along the bed. When is it safe to plant at a spot?", "Plant greedily whenever the spot and both neighbours are empty (treat outside the bed as empty). Planting early never hurts.", "For i: if bed[i] == 0 and left is 0 (or i == 0) and right is 0 (or last): plant, n −= 1. Return n <= 0."],code:"class Solution:\n    def canPlaceFlowers(self, flowerbed: List[int], n: int) -> bool:\n        bed = flowerbed\n        for i in range(len(bed)):\n            left = i == 0 or bed[i - 1] == 0\n            right = i == len(bed) - 1 or bed[i + 1] == 0\n            if bed[i] == 0 and left and right:\n                bed[i] = 1\n                n -= 1\n        return n <= 0"},
+{id:"summary-ranges",t:"Summary Ranges",d:"E",h:["The numbers are sorted and unique. A range keeps going while the next number is exactly one more.", "Remember where the current range started. When the run breaks, write it down.", "start = nums[i]; while the next number is nums[i] + 1, i += 1. Add 'start->end', or just 'start' if they're equal."],code:"class Solution:\n    def summaryRanges(self, nums: List[int]) -> List[str]:\n        res, i = [], 0\n        while i < len(nums):\n            start = nums[i]\n            while i + 1 < len(nums) and nums[i + 1] == nums[i] + 1:\n                i += 1\n            res.append(str(start) if start == nums[i] else f\"{start}->{nums[i]}\")\n            i += 1\n        return res"},
+{id:"maximum-subarray",t:"Maximum Subarray",d:"M",h:["If the running sum so far is negative, does it help whatever comes next?","Kadane's algorithm: at each number, either extend the current subarray or start a fresh one here.","cur = max(x, cur + x); best = max(best, cur). Start both at nums[0]. O(n)."],code:`class Solution:
+    def maxSubArray(self, nums: List[int]) -> int:
+        cur = best = nums[0]
+        for x in nums[1:]:
+            cur = max(x, cur + x)
+            best = max(best, cur)
+        return best`},
+{id:"jump-game",t:"Jump Game",d:"M",h:["Instead of trying every possible jump, what if you just tracked how far you could possibly reach?","Walk left to right keeping the farthest reachable index. If you ever stand beyond it, you're stuck.","reach = 0. For i, x: if i > reach: return False; reach = max(reach, i + x). Return True."],code:`class Solution:
+    def canJump(self, nums: List[int]) -> bool:
+        reach = 0
+        for i, x in enumerate(nums):
+            if i > reach:
+                return False
+            reach = max(reach, i + x)
+        return True`},
+{id:"merge-intervals",t:"Merge Intervals",d:"M",h:["Overlaps are easiest to spot when intervals are in order.","Sort by start. Each interval either overlaps the last merged one or starts a new one.","For each [s, e]: if merged and s <= merged[−1][1]: merged[−1][1] = max(merged[−1][1], e); else append [s, e]. O(n log n)."],code:`class Solution:
+    def merge(self, intervals: List[List[int]]) -> List[List[int]]:
+        intervals.sort(key=lambda x: x[0])
+        merged = []
+        for s, e in intervals:
+            if merged and s <= merged[-1][1]:
+                merged[-1][1] = max(merged[-1][1], e)
+            else:
+                merged.append([s, e])
+        return merged`},
+{id:"non-overlapping-intervals",t:"Non-overlapping Intervals",d:"M",h:["To keep as many intervals as possible, which one should you keep when two overlap?","Keep the one that ends earlier: it leaves the most room for the rest. So sort by end.","Sort by end; prev_end = −inf. For s, e: if s >= prev_end: keep it (prev_end = e); else removed += 1. Return removed."],code:`class Solution:
+    def eraseOverlapIntervals(self, intervals: List[List[int]]) -> int:
+        intervals.sort(key=lambda x: x[1])
+        prev_end = float('-inf')
+        removed = 0
+        for s, e in intervals:
+            if s >= prev_end:
+                prev_end = e
+            else:
+                removed += 1
+        return removed`}
+]}
+];
+
+const KEY = "cir-solved-v1";
+let solved = {};
+try { solved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { solved = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(solved)); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DN = {E:"Easy",M:"Medium",H:"Hard"};
+const HN = ["Hint 1 · nudge","Hint 2 · approach","Hint 3 · almost there"];
+const all = P.flatMap(p => p.probs.map(q => ({...q, pat:p.id})));
+let filt = "all";
+
+const camps = document.getElementById("camps");
+camps.innerHTML = P.map((p, i) => `
+<section class="camp band" id="${p.id}"><div class="wrap">
+  <div class="camp-head">
+    <div><h2><small>Camp ${i + 1} of ${P.length}</small>${esc(p.name)}</h2><p>${esc(p.idea)}</p></div>
+    <div><div class="meter-l" id="ml-${p.id}"></div><div class="meter"><i id="m-${p.id}"></i></div></div>
+  </div>
+  <div class="probs">${p.probs.map(q => `
+    <article class="prob" id="p-${q.id}" data-d="${q.d}" data-t="${esc(q.t.toLowerCase())}">
+      <div class="prow">
+        <label class="tick" title="Mark as solved"><input type="checkbox" data-id="${q.id}" aria-label="Solved: ${esc(q.t)}"></label>
+        <a class="ttl" href="https://leetcode.com/problems/${q.id}/" target="_blank" rel="noopener">${esc(q.t)}</a>
+        <span class="badge ${q.d}">${DN[q.d]}</span>
+      </div>
+      <div class="acts">
+        ${q.h.map((_, k) => `<button class="btn" aria-expanded="false" data-r="${q.id}-h${k}">${HN[k]}</button>`).join("")}
+        <button class="btn ans" aria-expanded="false" data-r="${q.id}-a">Show answer</button>
+      </div>
+      ${q.h.map((h, k) => `<div class="reveal h${k + 1} hidden" id="${q.id}-h${k}"><b>${HN[k]}</b>${esc(h)}</div>`).join("")}
+      <div class="code hidden" id="${q.id}-a"><button class="btn copy" data-copy="${q.id}">Copy</button><pre><code>${esc(q.code)}</code></pre></div>
+    </article>`).join("")}
+    <p class="empty hidden">Nothing here matches your filters.</p>
+  </div>
+</div></section>`).join("");
+
+const svg = document.getElementById("trail");
+const fig = document.getElementById("fig");
+const NS = "http://www.w3.org/2000/svg";
+function drawTrail() {
+  const W = fig.clientWidth, H = fig.clientHeight, n = P.length, narrow = W < 520;
+  const px = narrow ? 22 : 40, top = 46, bot = H - 40;
+  const pts = P.map((p, i) => {
+    const t = i / (n - 1);
+    return [px + t * (W - 2 * px), bot - t * (bot - top) + Math.sin(i * 1.3) * (narrow ? 10 : 22) * (1 - t * 0.5)];
+  });
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 1; i < n; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], mx = (x0 + x1) / 2;
+    d += ` C${mx},${y0} ${mx},${y1} ${x1},${y1}`;
+  }
+  const peak = pts[n - 1];
+  const R = narrow ? 11 : 15, C = 2 * Math.PI * R;
+  let out = `<defs><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4a74"/><stop offset="1" stop-color="#0a2540"/></linearGradient>
+  <linearGradient id="mt2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5f8f"/><stop offset="1" stop-color="#0f2e4f"/></linearGradient></defs>
+  <path d="M0,${H} L${W * 0.18},${H * 0.55} L${W * 0.32},${H * 0.72} L${W * 0.55},${H * 0.3} L${W * 0.7},${H * 0.48} L${peak[0] - 10},${top - 30} L${W},${H * 0.35} L${W},${H} Z" fill="url(#mt)"/>
+  <path d="M${W * 0.55},${H * 0.3} L${W * 0.6},${H * 0.36} L${W * 0.57},${H * 0.36} Z M${peak[0] - 10},${top - 30} L${peak[0] + 12},${top - 6} L${peak[0] - 22},${top - 6} Z" fill="#ffffff" opacity=".85"/>
+  <path d="M0,${H} L${W * 0.12},${H * 0.78} L${W * 0.3},${H * 0.9} L${W * 0.48},${H * 0.68} L${W * 0.66},${H * 0.86} L${W * 0.85},${H * 0.7} L${W},${H * 0.82} L${W},${H} Z" fill="url(#mt2)" opacity=".7"/>
+  <path d="${d}" fill="none" stroke="#8fd3ff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <path d="M${peak[0]},${peak[1] - R - 4} V${peak[1] - R - 34}" stroke="#fff" stroke-width="2"/>
+  <path d="M${peak[0]},${peak[1] - R - 34} l22,7 l-22,7 Z" fill="#ff5c8a"/>`;
+  P.forEach((p, i) => {
+    const done = p.probs.filter(q => solved[q.id]).length, f = done / p.probs.length;
+    const [x, y] = pts[i], up = i % 2 === 0;
+    const lbl = narrow ? "" : `<text x="${x}" y="${up ? y + R + 20 : y - R - 10}" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="600" style="paint-order:stroke;stroke:#0a2540;stroke-width:4px">${esc(p.name.replace(/ \/.*| &.*|dynamic programming/g, m => m === "dynamic programming" ? "DP" : ""))}</text>`;
+    out += `<g class="st" tabindex="0" role="link" data-go="${p.id}" aria-label="${esc(p.name)}: ${done} of ${p.probs.length} solved">
+      <circle class="base" cx="${x}" cy="${y}" r="${R}" fill="${f === 1 ? "#7ee0c3" : "#0a2540"}" stroke="#24507a" stroke-width="4"/>
+      <circle cx="${x}" cy="${y}" r="${R}" fill="none" stroke="#7ee0c3" stroke-width="4" stroke-dasharray="${C * f} ${C}" transform="rotate(-90 ${x} ${y})"/>
+      <text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="${narrow ? 11 : 13}" font-weight="700" fill="${f === 1 ? "#0a2540" : "#ffffff"}">${i + 1}</text>${lbl}</g>`;
+  });
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = out;
+}
+const trailRO = new ResizeObserver(drawTrail);
+trailRO.observe(fig);
+svg.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) document.getElementById(g.dataset.go).scrollIntoView(); });
+svg.addEventListener("keydown", e => { const g = e.target.closest("[data-go]"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); document.getElementById(g.dataset.go).scrollIntoView(); } });
+
+function refresh() {
+  let total = 0;
+  P.forEach(p => {
+    const done = p.probs.filter(q => solved[q.id]).length;
+    total += done;
+    document.getElementById("m-" + p.id).style.width = (100 * done / p.probs.length) + "%";
+    document.getElementById("ml-" + p.id).textContent = `${done} of ${p.probs.length} solved`;
+  });
+  document.getElementById("totalN").textContent = `${total} / ${all.length}`;
+  document.getElementById("totalP").textContent = total === all.length ? "solved. You made the summit!" : total === 0 ? "solved. Start at camp 1." : "solved. Keep going.";
+  document.querySelectorAll(".tick input").forEach(cb => { cb.checked = !!solved[cb.dataset.id]; cb.closest(".prob").classList.toggle("done", cb.checked); });
+  const nx = all.find(q => !solved[q.id]);
+  document.getElementById("next").innerHTML = nx ? `Next up: <a href="#p-${nx.id}">${esc(nx.t)}</a>` : "All done. Re-solve your favourites!";
+  drawTrail();
+  applyFilter();
+}
+
+function applyFilter() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const hide = document.getElementById("hideDone").checked;
+  document.querySelectorAll(".camp").forEach(sec => {
+    let shown = 0;
+    sec.querySelectorAll(".prob").forEach(el => {
+      const id = el.id.slice(2);
+      const ok = (filt === "all" || el.dataset.d === filt) && (!q || el.dataset.t.includes(q)) && !(hide && solved[id]);
+      el.classList.toggle("hidden", !ok);
+      if (ok) shown++;
+    });
+    sec.querySelector(".empty").classList.toggle("hidden", shown > 0);
+  });
+}
+
+camps.addEventListener("change", e => {
+  const cb = e.target.closest(".tick input");
+  if (!cb) return;
+  if (cb.checked) solved[cb.dataset.id] = true; else delete solved[cb.dataset.id];
+  save(); refresh();
+});
+camps.addEventListener("click", e => {
+  const b = e.target.closest("[data-r]");
+  if (b) {
+    const el = document.getElementById(b.dataset.r);
+    const open = el.classList.toggle("hidden") === false;
+    b.setAttribute("aria-expanded", open);
+    if (b.classList.contains("ans")) b.textContent = open ? "Hide answer" : "Show answer";
+    return;
+  }
+  const c = e.target.closest("[data-copy]");
+  if (c) {
+    const q = all.find(x => x.id === c.dataset.copy);
+    navigator.clipboard.writeText(q.code).then(() => { c.textContent = "Copied"; setTimeout(() => c.textContent = "Copy", 1500); }, () => { c.textContent = "Select and copy"; });
+  }
+});
+document.querySelectorAll(".chip").forEach(ch => ch.addEventListener("click", () => {
+  filt = ch.dataset.f;
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === ch));
+  applyFilter();
+}));
+document.getElementById("q").addEventListener("input", applyFilter);
+document.getElementById("hideDone").addEventListener("change", applyFilter);
+refresh();
+}
+</script>
+</body>
+</html>
